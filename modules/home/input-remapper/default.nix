@@ -5,9 +5,14 @@
 # NixOS mine.input-remapper ExecStartPost (runuser). Avoid HM oneshots —
 # activation waits on them while the system daemon restarts.
 #
+# config.json must declare version == pkgs.input-remapper.version: autoload
+# runs migrations that rewrite config.json, and HM store symlinks are
+# read-only (OSError Errno 30 → presets never inject).
+#
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }:
@@ -15,6 +20,13 @@
 let
   cfg = config.${namespace}.input-remapper;
   origin = "16449b01c96d206924e4566166d681f8";
+
+  # Dongles that carry the Redragon Fizz Pro (2.4G + BT).
+  devices = [
+    "Compx 2.4G Wireless Receiver"
+    "CX 2.4G Wireless Receiver"
+    "BT5.0 KB Keyboard"
+  ];
 
   mkMap = codes: symbol: {
     input_combination = builtins.map (code: {
@@ -56,20 +68,20 @@ in
       "input-remapper-control --command autoload"
     ];
 
-    xdg.configFile."input-remapper-2/config.json" = {
-      force = true;
-      text = builtins.toJSON {
-        version = "2.2.0";
-        autoload = {
-          "Compx 2.4G Wireless Receiver" = "Redragon Fizz Pro";
-          "BT5.0 KB Keyboard" = "Redragon Fizz Pro";
+    xdg.configFile = {
+      "input-remapper-2/config.json" = {
+        force = true;
+        text = builtins.toJSON {
+          version = pkgs.input-remapper.version;
+          autoload = lib.genAttrs devices (_: "Redragon Fizz Pro");
         };
       };
-    };
-
-    xdg.configFile."input-remapper-2/presets/Compx 2.4G Wireless Receiver/Redragon Fizz Pro.json" =
-      presetFile;
-
-    xdg.configFile."input-remapper-2/presets/BT5.0 KB Keyboard/Redragon Fizz Pro.json" = presetFile;
+    }
+    // lib.listToAttrs (
+      map (device: {
+        name = "input-remapper-2/presets/${device}/Redragon Fizz Pro.json";
+        value = presetFile;
+      }) devices
+    );
   };
 }
