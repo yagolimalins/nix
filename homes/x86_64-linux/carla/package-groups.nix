@@ -27,7 +27,7 @@ let
     gtk = true;
     dotnet = true;
     go = true;
-    flutter = false;
+    flutter = true;
 
     # apps
     databases = true;
