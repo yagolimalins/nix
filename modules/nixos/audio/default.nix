@@ -69,7 +69,6 @@ in
       };
 
       pulse.enable = true;
-      jack.enable = true;
 
       # Auto-connect Bluetooth headsets in A2DP (high-quality) mode
       wireplumber.extraConfig."10-bluetooth-autoswitch" = {

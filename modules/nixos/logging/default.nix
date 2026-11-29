@@ -17,10 +17,10 @@ in
   options.${namespace}.logging.enable = lib.mkEnableOption "systemd journal size/retention limits";
 
   config = lib.mkIf cfg.enable {
-    services.journald.extraConfig = ''
-      SystemMaxUse=100M
-      SystemMaxFileSize=50M
-      MaxRetentionSec=7day
-    '';
+    services.journald.settings.Journal = {
+      SystemMaxUse = "100M";
+      SystemMaxFileSize = "50M";
+      MaxRetentionSec = "7day";
+    };
   };
 }

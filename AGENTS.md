@@ -1,6 +1,6 @@
 # Agent instructions
 
-Personal NixOS flake on Snowfall Lib with Home Manager. Namespace `mine`, NixOS 26.05,
+Personal NixOS flake on Snowfall Lib with Home Manager. Namespace `mine`, NixOS 26.11,
 hosts `thinkpad` / `laptop` / `desktop`. One rebuild applies system and user config together.
 
 Read the **Layout** and **Conventions** sections of [README.md](README.md) first — they are the

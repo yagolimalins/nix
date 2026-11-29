@@ -39,6 +39,6 @@ in
     };
 
     # Keep in lockstep with the nixpkgs channel in flake.nix.
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 }

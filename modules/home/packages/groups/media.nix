@@ -27,7 +27,6 @@ in
     (lib.mkIf (on "media") {
       home.packages = [
         pkgs.vlc
-        pkgs.popcorntime
         # Official client, patched with the pinyin lyrics extension.
         pkgs.${namespace}.spotify
       ];

@@ -69,8 +69,6 @@ in
             "loglevel=3"
           ];
 
-          initrd.systemd.enable = true;
-
           tmp.useTmpfs = true;
 
           kernel.sysctl."vm.swappiness" = 180;

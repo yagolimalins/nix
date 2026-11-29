@@ -1,6 +1,6 @@
 # ❄ NixOS Multi-Host Configuration
 
-Personal [NixOS](https://nixos.org) flake with [Home Manager](https://github.com/nix-community/home-manager) on [Snowfall Lib](https://snowfall.org). NixOS 26.05, Umbriel + Noctalia, Tokyo Night Storm app theme. Namespace: `mine`.
+Personal [NixOS](https://nixos.org) flake with [Home Manager](https://github.com/nix-community/home-manager) on [Snowfall Lib](https://snowfall.org). NixOS 26.11, Umbriel + Noctalia, Tokyo Night Storm app theme. Namespace: `mine`.
 
 One rebuild applies system and user config together — no separate `home-manager switch`.
 
@@ -96,4 +96,4 @@ Hosts: `thinkpad`, `laptop`, `desktop`.
 - `homes/common.nix` uses literal `mine`, not `${namespace}` (Home Manager freeformType cycle)
 - `packages/` = custom flake derivations; `mine.packages` = Home Manager user package groups
 - `modules/home/cli/` is the one module with no `mine.<name>.enable` — the `cli` package group gates it
-- stateVersion `26.05` · format with `nix fmt` (treefmt + nixfmt)
+- stateVersion `26.11` · format with `nix fmt` (treefmt + nixfmt)
