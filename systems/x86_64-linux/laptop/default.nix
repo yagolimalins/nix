@@ -8,4 +8,7 @@
   ];
 
   networking.hostName = "laptop";
+
+  # Flatpak daemon for HM ArtCraft (yago/carla); keep off hosts that do not need it.
+  ${namespace}.artcraft.enable = true;
 }

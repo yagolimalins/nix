@@ -25,8 +25,9 @@ rg -n -g '*.nix' '#3756|1732114|WebKitGTK|lxdo|loaders\.cache|thunar\.xml|hiPrio
 
 ## Where code goes
 
-Helpers under `lib/` are merged into `lib.mine.*` automatically by [lib/default.nix](lib/default.nix).
-Put a new helper in the file matching its concern; no manual wiring is needed.
+Helpers under `lib/` are merged into `lib.mine.*` by [lib/default.nix](lib/default.nix).
+Put a new helper in the file matching its concern and add the `import` to the `parts`
+list there.
 
 | Concern | File |
 | --- | --- |
@@ -35,6 +36,8 @@ Put a new helper in the file matching its concern; no manual wiring is needed.
 | Terminal / Thunar / Yazi launch commands | [lib/apps.nix](lib/apps.nix) |
 | Palette and hex converters | [lib/theme.nix](lib/theme.nix) |
 | Monitor layout (Umbriel outputs) | [lib/host.nix](lib/host.nix) |
+| USB audio switch script | [lib/audio.nix](lib/audio.nix) |
+| Binary cache substituters/keys | [lib/caches.nix](lib/caches.nix) |
 
 Everything else:
 
@@ -42,7 +45,8 @@ Everything else:
   [systems/common.nix](systems/common.nix) or [homes/common.nix](homes/common.nix).
 - **New package in an existing group** — `modules/home/packages/groups/<group>.nix`.
 - **New package group** — add the name and description to `packageGroups` in
-  [lib/packages.nix](lib/packages.nix); the option is generated from that attrset.
+  [lib/packages.nix](lib/packages.nix), then add an explicit `true`/`false` entry in
+  every user's `package-groups.nix` (`packageGroupsFromToggles` requires an exact match).
 - **Custom derivation** — top-level `packages/`. This is a flake output and is unrelated to
   `mine.packages`, which is the Home Manager user package groups.
 
@@ -109,10 +113,10 @@ change to a generated config file shows up immediately.
 
 Documented so they are not "fixed" blindly — each is deliberate or out of scope.
 
-- [install.sh](install.sh) carries a hardcoded fallback package-group list duplicating
-  [lib/packages.nix](lib/packages.nix). No drift today (32 names each), but it can drift.
 - [modules/home/packages/default.nix](modules/home/packages/default.nix) builds its options with
   `//`, so a package group named `enable` would silently clobber the orchestrator toggle.
 - Reordering `home.packages` changes the `home-manager-path` derivation hash without changing its
   contents, because `buildEnv` takes `paths` in order.
 - `modules/home/cli/` is the one module with no `options` block; the `cli` package group gates it.
+- NixOS `mine.artcraft` (Flatpak daemon) is per-host; HM `mine.artcraft` (suite install) is
+  per-user. Enabling only the HM side without the host toggle leaves Flatpak unavailable.

@@ -12,7 +12,6 @@
       "noctalia"
       "kitty"
       "shell"
-      # nightshift (gammastep) replaced by Noctalia nightlight widget/service
       "nh"
       "thunar"
       "theme"

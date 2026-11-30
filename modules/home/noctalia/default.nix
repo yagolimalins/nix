@@ -217,7 +217,7 @@ in
         # Night light schedule needs coordinates (also used by weather if re-enabled).
         location.auto_locate = true;
 
-        # Replaces mine.nightshift (gammastep). Bar widget toggles on/force.
+        # Colour temperature (replaces gammastep). Bar widget toggles on/force.
         nightlight = {
           enabled = true;
           force = false;

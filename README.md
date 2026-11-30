@@ -56,6 +56,12 @@ imports = [
 ];
 ```
 
+Prefer EDID when the connector name changes across docks (thinkpad):
+
+```nix
+(lib.${namespace}.dualMonitorHostModuleDesc "LG Electronics LG HDR WFHD 0x0001372E")
+```
+
 New user — create `homes/x86_64-linux/<username>/` (directory name must match the Unix user):
 
 ```nix
@@ -71,12 +77,15 @@ New module — add `modules/nixos/<name>/` or `modules/home/<name>/` with `optio
 ```
 flake.nix                          inputs + Snowfall wiring
 install.sh                         bootstrap new hosts
+checks/                            flake checks (invariants)
 lib/                               lib.mine.* helpers (collision-checked merge)
   modules.nix                      enable-modules
   packages.nix                     package group names + gating
   apps.nix                         Thunar / Yazi folder-open commands
   theme.nix                        Tokyo Night Storm palette + hex converters
   host.nix                         dual-monitor Umbriel outputs
+  audio.nix                        USB audio switch script
+  caches.nix                       Noctalia/Umbriel substituters + keys
 systems/common.nix                 shared NixOS mine.* toggles
 systems/x86_64-linux/<host>/       hostname, hardware, mine.host facts
 homes/common.nix                   shared HM mine.* toggles

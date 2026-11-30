@@ -44,14 +44,29 @@ let
     creator = "recording / editing";
     audio = "audio production";
   };
-in
-{
-  inherit packageGroups;
 
   packageGroupNames = builtins.attrNames packageGroups;
+in
+{
+  inherit packageGroups packageGroupNames;
 
-  # Home toggle file: { rust = true; creator = false; } → mine.packages.*.enable
-  packageGroupsFromToggles = toggles: lib.mapAttrs (_: on: { enable = on; }) toggles;
+  # Home toggle file: { rust = true; creator = false; } → mine.packages.*.enable.
+  # Keys must match packageGroupNames exactly (no missing / no extras).
+  packageGroupsFromToggles =
+    toggles:
+    let
+      names = builtins.attrNames toggles;
+      missing = lib.subtractLists names packageGroupNames;
+      extra = lib.subtractLists packageGroupNames names;
+    in
+    if missing == [ ] && extra == [ ] then
+      lib.mapAttrs (_: on: { enable = on; }) toggles
+    else
+      throw (
+        "mine.packages toggles must list every package group exactly once."
+        + lib.optionalString (missing != [ ]) " Missing: ${lib.concatStringsSep ", " missing}."
+        + lib.optionalString (extra != [ ]) " Unknown: ${lib.concatStringsSep ", " extra}."
+      );
 
   # Gated package group: mine.packages.enable && mine.packages.<group>.enable
   packageGroupOn = pkgCfg: group: pkgCfg.enable && pkgCfg.${group}.enable;

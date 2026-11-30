@@ -5,15 +5,15 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Noctalia ecosystem — no nixpkgs.follows so Cachix hashes match.
-    # noctalia/umbriel publish on branch `cachix`; greeter has no such branch but
-    # its package is still substituted from noctalia.cachix.org when keys match.
+    # All three publish on branch `cachix` for binary-cache-aligned revs.
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
+    # Upstream is effectively unmaintained; rev is pinned only via flake.lock —
+    # update deliberately, never on a casual `nix flake update`.
     snowfall-lib = {
       url = "github:snowfallorg/lib";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,6 +32,7 @@
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.follows = "rust-overlay";
     };
 
     rust-overlay = {

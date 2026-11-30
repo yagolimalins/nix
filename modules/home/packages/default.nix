@@ -1,5 +1,6 @@
-# User package orchestrator (mine.packages.*). Groups default to on when
-# `enable` is set; override toggles in homes/x86_64-linux/<user>/package-groups.nix.
+# User package orchestrator (mine.packages.*). Groups default to off; set each
+# explicitly in homes/x86_64-linux/<user>/package-groups.nix (must list every
+# name in lib.mine.packageGroupNames).
 #
 # Group names and descriptions: lib.mine.packageGroups (lib/packages.nix).
 # Custom flake derivations (numix-square-storm, …): top-level packages/.
@@ -34,7 +35,7 @@ in
 
   config = lib.mkIf cfg.enable {
     ${namespace}.packages = lib.genAttrs groupNames (_: {
-      enable = lib.mkDefault true;
+      enable = lib.mkDefault false;
     });
 
     programs.direnv = {

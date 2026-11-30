@@ -47,7 +47,7 @@ in
     users.groups.realtime = { };
 
     security.sudo.extraConfig = ''
-      Defaults timestamp_timeout=-1
+      Defaults timestamp_timeout=30
     '';
 
     home-manager.backupFileExtension = "backup";

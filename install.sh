@@ -53,7 +53,7 @@ git_stage() {
 # Derive toggle lines from lib/packages.nix (single source of truth).
 package_group_toggle_lines() {
     local repo_root="$1" lines
-    if lines="$(
+    lines="$(
         nix eval --impure --raw --expr "
           let
             pkgs = import <nixpkgs> {};
@@ -61,48 +61,30 @@ package_group_toggle_lines() {
           in builtins.concatStringsSep \"\\n\" (
             map (n: \"    \" + n + \" = true;\") packages.packageGroupNames
           )
-        " 2>/dev/null
-    )"; then
-        printf '%s\n' "$lines"
-        return 0
-    fi
-    warn "Could not read lib/packages.nix — using a built-in package group list."
-    cat <<'EOF'
-    nix = true;
-    monitoring = true;
-    wayland = true;
-    clipboard = true;
-    viewers = true;
-    fonts = true;
-    editors = true;
-    ides = true;
-    cli = true;
-    c = true;
-    python = true;
-    ai = true;
-    vcs = true;
-    js = true;
-    jvm = true;
-    rust = true;
-    dioxus = true;
-    tauri = true;
-    gtk = true;
-    dotnet = true;
-    go = true;
-    flutter = true;
-    databases = true;
-    api = true;
-    office = true;
-    notes = true;
-    learning = true;
-    browsers = true;
-    proton = true;
-    mail = true;
-    communication = true;
-    media = true;
-    creator = true;
-    audio = true;
-EOF
+        "
+    )" || die "Could not read lib/packages.nix via nix eval (need flakes + nixpkgs)."
+    printf '%s\n' "$lines"
+}
+
+# Cachix substituters/keys from lib/caches.nix (same source as modules/nixos/nix).
+# Sets NOCTALIA_CACHE, UMBRIEL_CACHE, NOCTALIA_KEY, UMBRIEL_KEY.
+load_binary_caches() {
+    local repo_root="$1" json
+    command -v jq >/dev/null || die "jq is required to read lib/caches.nix"
+    json="$(
+        nix eval --impure --json --expr "
+          let
+            pkgs = import <nixpkgs> {};
+            caches = import ${repo_root}/lib/caches.nix { lib = pkgs.lib; };
+          in caches.binaryCaches
+        "
+    )" || die "Could not read lib/caches.nix via nix eval (need flakes + nixpkgs)."
+    NOCTALIA_CACHE="$(printf '%s' "$json" | jq -r '.substituters[0]')"
+    UMBRIEL_CACHE="$(printf '%s' "$json" | jq -r '.substituters[1]')"
+    NOCTALIA_KEY="$(printf '%s' "$json" | jq -r '.trustedPublicKeys[0]')"
+    UMBRIEL_KEY="$(printf '%s' "$json" | jq -r '.trustedPublicKeys[1]')"
+    [[ -n "$NOCTALIA_CACHE" && -n "$UMBRIEL_CACHE" && -n "$NOCTALIA_KEY" && -n "$UMBRIEL_KEY" ]] \
+        || die "lib/caches.nix returned empty substituter/key values."
 }
 
 # ── Environment ──────────────────────────────────────────────────────────────
@@ -493,12 +475,9 @@ step "4 — Flakes + Cachix"
 CONFIG_DIR="${OWNER_HOME}/.config/nix"
 CONFIG_FILE="${CONFIG_DIR}/nix.conf"
 FLAKES_LINE="experimental-features = nix-command flakes"
-# Same keys as modules/nixos/nix — needed before the first switch so noctalia /
-# umbriel / greeter substitute instead of compiling from the GitHub flakes.
-NOCTALIA_CACHE="https://noctalia.cachix.org"
-UMBRIEL_CACHE="https://umbriel.cachix.org"
-NOCTALIA_KEY="noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-UMBRIEL_KEY="umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
+# Same keys as modules/nixos/nix (lib/caches.nix) — needed before the first
+# switch so noctalia / umbriel / greeter substitute instead of compiling.
+load_binary_caches "$(pwd)"
 CACHE_NIXOS_KEY="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
 
 ensure_nix_conf_line() {

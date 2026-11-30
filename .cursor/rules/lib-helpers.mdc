@@ -7,7 +7,7 @@ alwaysApply: false
 # lib/ helpers
 
 Every file here is merged into `lib.mine.*` by `lib/default.nix`. Add a helper to the file matching
-its concern — no manual wiring, no new import to register.
+its concern, then register the `import` in the `parts` list in `lib/default.nix`.
 
 | Concern | File |
 | --- | --- |
@@ -16,6 +16,8 @@ its concern — no manual wiring, no new import to register.
 | Terminal / Thunar / Yazi launch commands | `apps.nix` |
 | Palette, hex converters, theme string builders | `theme.nix` |
 | Monitor layout (Umbriel outputs) | `host.nix` |
+| USB audio switch script | `audio.nix` |
+| Binary cache substituters/keys | `caches.nix` |
 
 ## Rules
 
@@ -31,9 +33,12 @@ its concern — no manual wiring, no new import to register.
 packages = import ${repo_root}/lib/packages.nix { lib = pkgs.lib; };
 ```
 
-  Changing the signature or dropping `packageGroupNames` breaks fresh installs silently, because
-  the script falls back to a hardcoded group list.
-
+  Changing the signature or dropping `packageGroupNames` breaks fresh installs (`install.sh` dies
+  instead of falling back).
+- **`caches.nix` must keep its `{ lib, ... }` signature and export `binaryCaches`.** `install.sh`
+  and `modules/nixos/nix` both read it — edit keys in one place only.
+- **`packageGroupsFromToggles` requires an exact key match** with `packageGroupNames`. Adding a
+  group means updating every user's `package-groups.nix`.
 - **Use the existing hex converters** from `theme.nix` — `hexBare`, `hexToRgbFunc`.
   Do not inline `builtins.substring` or `lib.removePrefix` on palette colors in a module.
 - Do not add a helper with no consumer. Dead helpers were removed deliberately.
