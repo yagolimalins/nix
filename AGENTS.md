@@ -46,7 +46,7 @@ Everything else:
 - **New package in an existing group** — `modules/home/packages/groups/<group>.nix`.
 - **New package group** — add the name and description to `packageGroups` in
   [lib/packages.nix](lib/packages.nix), then add an explicit `true`/`false` entry in
-  every user's `package-groups.nix` (`packageGroupsFromToggles` requires an exact match).
+  [homes/common.nix](homes/common.nix) (`packageGroupsFromToggles` requires an exact match).
 - **Custom derivation** — top-level `packages/`. This is a flake output and is unrelated to
   `mine.packages`, which is the Home Manager user package groups.
 
@@ -118,5 +118,6 @@ Documented so they are not "fixed" blindly — each is deliberate or out of scop
 - Reordering `home.packages` changes the `home-manager-path` derivation hash without changing its
   contents, because `buildEnv` takes `paths` in order.
 - `modules/home/cli/` is the one module with no `options` block; the `cli` package group gates it.
-- NixOS `mine.artcraft` (Flatpak daemon) is per-host; HM `mine.artcraft` (suite install) is
-  per-user. Enabling only the HM side without the host toggle leaves Flatpak unavailable.
+- NixOS `mine.artcraft` (Flatpak daemon) and HM `mine.artcraft` (suite install) are both
+  enabled in `*/common.nix`. Enabling only the HM side without the NixOS toggle leaves
+  Flatpak unavailable.

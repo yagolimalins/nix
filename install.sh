@@ -50,22 +50,6 @@ git_stage() {
     git add "$@"
 }
 
-# Derive toggle lines from lib/packages.nix (single source of truth).
-package_group_toggle_lines() {
-    local repo_root="$1" lines
-    lines="$(
-        nix eval --impure --raw --expr "
-          let
-            pkgs = import <nixpkgs> {};
-            packages = import ${repo_root}/lib/packages.nix { lib = pkgs.lib; };
-          in builtins.concatStringsSep \"\\n\" (
-            map (n: \"    \" + n + \" = true;\") packages.packageGroupNames
-          )
-        "
-    )" || die "Could not read lib/packages.nix via nix eval (need flakes + nixpkgs)."
-    printf '%s\n' "$lines"
-}
-
 # Cachix substituters/keys from lib/caches.nix (same source as modules/nixos/nix).
 # Sets NOCTALIA_CACHE, UMBRIEL_CACHE, NOCTALIA_KEY, UMBRIEL_KEY.
 load_binary_caches() {
@@ -423,41 +407,16 @@ step "3 — Home Manager user"
 
 USER_DIR="${HOMES_DIR}/${OWNER_USER}"
 HOME_DEFAULT="${USER_DIR}/default.nix"
-PACKAGE_GROUPS="${USER_DIR}/package-groups.nix"
 mkdir -p "$USER_DIR"
-
-if [[ ! -f "$PACKAGE_GROUPS" ]]; then
-    TOGGLE_LINES="$(package_group_toggle_lines "$(pwd)")"
-    cat >"$PACKAGE_GROUPS" <<EOF
-# Flip groups on/off here, then \`nh os switch\`.
-# Group names come from lib/packages.nix (lib.mine.packageGroups).
-{ lib, ... }:
-
-let
-  toggles = {
-${TOGGLE_LINES}
-  };
-in
-{
-  mine.packages = lib.recursiveUpdate {
-    enable = true;
-  } (lib.mine.packageGroupsFromToggles toggles);
-}
-EOF
-    git_stage "$PACKAGE_GROUPS"
-    success "Created ${PACKAGE_GROUPS}"
-fi
 
 if [[ -f "$HOME_DEFAULT" ]]; then
     success "Keeping existing ${HOME_DEFAULT}"
 else
     cat >"$HOME_DEFAULT" <<EOF
-# Username = directory name. Shared modules: homes/common.nix.
+# Username = directory name. Shared modules + package groups: homes/common.nix.
 { ... }:
 
 {
-  imports = [ ./package-groups.nix ];
-
   # Optional: mine.user.wallpaper = ./wall.png;
 }
 EOF

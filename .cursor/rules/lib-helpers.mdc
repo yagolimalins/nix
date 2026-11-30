@@ -38,7 +38,7 @@ packages = import ${repo_root}/lib/packages.nix { lib = pkgs.lib; };
 - **`caches.nix` must keep its `{ lib, ... }` signature and export `binaryCaches`.** `install.sh`
   and `modules/nixos/nix` both read it — edit keys in one place only.
 - **`packageGroupsFromToggles` requires an exact key match** with `packageGroupNames`. Adding a
-  group means updating every user's `package-groups.nix`.
+  group means updating the shared toggles in `homes/common.nix`.
 - **Use the existing hex converters** from `theme.nix` — `hexBare`, `hexToRgbFunc`.
   Do not inline `builtins.substring` or `lib.removePrefix` on palette colors in a module.
 - Do not add a helper with no consumer. Dead helpers were removed deliberately.

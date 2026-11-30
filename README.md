@@ -19,7 +19,7 @@ Alternative:
 sudo nixos-rebuild switch --flake ~/.nix#thinkpad
 ```
 
-Toggle installed software in `homes/x86_64-linux/<user>/package-groups.nix`. Group names live in `lib/packages.nix`. Format changed files with `nix fmt`.
+Toggle installed software in `homes/common.nix` (shared by every user). Group names live in `lib/packages.nix`. Format changed files with `nix fmt`.
 
 ## Screenshots
 
@@ -65,10 +65,10 @@ Prefer EDID when the connector name changes across docks (thinkpad):
 New user — create `homes/x86_64-linux/<username>/` (directory name must match the Unix user):
 
 ```nix
-{ ... }: { imports = [ ./package-groups.nix ]; }
+{ ... }: { }
 ```
 
-Shared Home Manager modules come from `homes/common.nix`.
+Shared Home Manager modules and package groups come from `homes/common.nix`.
 
 New module — add `modules/nixos/<name>/` or `modules/home/<name>/` with `options.mine.<name>.enable`, then enable in `systems/common.nix` or `homes/common.nix`. Folder name = option name.
 
@@ -88,8 +88,8 @@ lib/                               lib.mine.* helpers (collision-checked merge)
   caches.nix                       Noctalia/Umbriel substituters + keys
 systems/common.nix                 shared NixOS mine.* toggles
 systems/x86_64-linux/<host>/       hostname, hardware, mine.host facts
-homes/common.nix                   shared HM mine.* toggles
-homes/x86_64-linux/<user>/         package-groups.nix + overrides
+homes/common.nix                   shared HM mine.* toggles + package groups
+homes/x86_64-linux/<user>/         per-user overrides (wallpaper, …)
 modules/nixos|home/<name>/         → mine.<name>.enable
 modules/home/cli/                  tools.nix, broot.nix, zellij.nix, yazi.nix
 modules/home/packages/groups/      packages per group

@@ -2,6 +2,52 @@
 # Literal `mine` required — `${namespace}` hits an HM freeformType cycle here.
 { lib, ... }:
 
+let
+  # Same software set for every user. Group names: lib.mine.packageGroups.
+  packageToggles = {
+    # system + desktop
+    nix = true;
+    monitoring = true;
+    wayland = true;
+    clipboard = true;
+    viewers = true;
+    fonts = true;
+
+    # dev
+    editors = true;
+    ides = true;
+    cli = true;
+    c = true;
+    python = true;
+    ai = true;
+    vcs = true;
+    js = true;
+    jvm = true;
+    rust = true;
+    dioxus = true;
+    tauri = true;
+    gtk = true;
+    dotnet = true;
+    go = true;
+    flutter = true;
+
+    # apps
+    databases = true;
+    api = true;
+    office = false;
+    notes = false;
+    learning = false;
+    browsers = true;
+    proton = true;
+    mail = true;
+    communication = true;
+
+    # media
+    media = true;
+    creator = true;
+    audio = true;
+  };
+in
 {
   home.stateVersion = "26.11";
 
@@ -19,11 +65,15 @@
       "neovim"
       "librewolf"
       "packages"
+      "artcraft"
       "input-remapper"
       "input-method"
     ])
     {
       usbAudio.enable = true;
+      packages = lib.recursiveUpdate {
+        enable = true;
+      } (lib.mine.packageGroupsFromToggles packageToggles);
     }
   ];
 }

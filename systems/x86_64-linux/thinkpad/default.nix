@@ -9,7 +9,4 @@
   ];
 
   networking.hostName = "thinkpad";
-
-  # Flatpak daemon for HM ArtCraft (yago/carla); keep off hosts that do not need it.
-  ${namespace}.artcraft.enable = true;
 }

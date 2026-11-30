@@ -50,7 +50,7 @@ in
 {
   inherit packageGroups packageGroupNames;
 
-  # Home toggle file: { rust = true; creator = false; } → mine.packages.*.enable.
+  # Shared toggles in homes/common.nix: { rust = true; … } → mine.packages.*.enable.
   # Keys must match packageGroupNames exactly (no missing / no extras).
   packageGroupsFromToggles =
     toggles:

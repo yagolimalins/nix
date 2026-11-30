@@ -57,6 +57,7 @@ in
             categories = false;
             show_icons = true;
             compact = true;
+            app_grid = false;
           };
           # Default single-row power menu (no grid); hide keybind badges.
           session = {

@@ -1,6 +1,5 @@
 # User package orchestrator (mine.packages.*). Groups default to off; set each
-# explicitly in homes/x86_64-linux/<user>/package-groups.nix (must list every
-# name in lib.mine.packageGroupNames).
+# explicitly in homes/common.nix (must list every name in lib.mine.packageGroupNames).
 #
 # Group names and descriptions: lib.mine.packageGroups (lib/packages.nix).
 # Custom flake derivations (numix-square-storm, …): top-level packages/.
