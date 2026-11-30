@@ -83,6 +83,7 @@ in
       "org.gtk.Shaper"
       "org.fcitx.Fcitx5"
       "org.fcitx.fcitx5-migrator"
+      "fcitx5-configtool"
       "kbd-layout-viewer5"
       "carla-control"
       "cups"
@@ -90,6 +91,13 @@ in
       "thunar-settings"
       "thunar-volman-settings"
       "thunar-bulk-rename"
+      "nixos-manual"
+      "dev.noctalia.Noctalia"
+      "lsp-plugins"
+      "input-remapper-gtk"
+      "org.gnome.seahorse.Application"
+      "com.saivert.pwvucontrol"
+      "org.rncbc.qpwgraph"
     ];
 
     home.file = {
