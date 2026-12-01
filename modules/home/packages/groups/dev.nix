@@ -121,10 +121,16 @@ let
     postBuild = "ln -s cursor-agent $out/bin/agent";
   };
 
-  # WebKitGTK on NixOS reads wrong font/DPI settings without schema paths + TLS GIO
-  # modules (https://github.com/tauri-apps/tauri/issues/7354).
+  # WebKitGTK on NixOS needs TLS GIO modules (https://github.com/tauri-apps/tauri/issues/7354).
+  # Use GIO_EXTRA_MODULES — GIO_MODULE_DIR replaces the built-in module dir and
+  # breaks gvfs (Thunar trash/network; stale ~/.gvfs → "Connection refused").
+  # Include gvfs+dconf so this does not clobber the NixOS session value.
   webkitGtkSessionVars = {
-    GIO_MODULE_DIR = "${pkgs.glib-networking}/lib/gio/modules";
+    GIO_EXTRA_MODULES = lib.makeSearchPath "lib/gio/modules" [
+      pkgs.glib-networking
+      pkgs.gvfs
+      pkgs.dconf.lib
+    ];
     # Flatpak exports are not on the default search path, so the launcher
     # never sees user-installed apps or their icons. Nonexistent dirs are ignored.
     XDG_DATA_DIRS = lib.concatStringsSep ":" [
