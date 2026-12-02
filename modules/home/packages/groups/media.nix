@@ -75,6 +75,7 @@ in
         qpwgraph
         carla
         lsp-plugins
+        tone3000
         alsa-utils
       ];
 
@@ -87,6 +88,9 @@ in
         ".vst3/lsp-plugins.vst3".source = "${pkgs.lsp-plugins}/lib/vst3/lsp-plugins.vst3";
         ".clap/lsp-plugins.clap".source = "${pkgs.lsp-plugins}/lib/clap/lsp-plugins.clap";
         ".ladspa/lsp-plugins-ladspa.so".source = "${pkgs.lsp-plugins}/lib/ladspa/lsp-plugins-ladspa.so";
+        ".lv2/TONE3000.lv2".source = "${pkgs.tone3000}/lib/lv2/TONE3000.lv2";
+        ".vst3/TONE3000.vst3".source = "${pkgs.tone3000}/lib/vst3/TONE3000.vst3";
+        ".clap/TONE3000.clap".source = "${pkgs.tone3000}/lib/clap/TONE3000.clap";
       };
     })
   ];
