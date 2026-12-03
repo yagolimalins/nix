@@ -42,6 +42,13 @@
 
     # v0.7.0 has no flake inputs; do not set nixpkgs.follows.
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.7.0";
+
+    # Not in nixpkgs yet (browser-fork maintainer policy). Prebuilt betas.
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =
@@ -68,6 +75,7 @@
         inputs.umbriel.homeModules.default
         inputs.noctalia.homeModules.default
         inputs.nix-flatpak.homeManagerModules.nix-flatpak
+        inputs.zen-browser.homeModules.beta
         ./homes/common.nix
       ];
 

@@ -35,7 +35,7 @@ let
     office = "office suite";
     notes = "markdown / notes";
     learning = "flashcards / study";
-    browsers = "browsers";
+    browsers = "browsers (Chromium)";
     proton = "Proton suite (VPN, Pass, Mail Bridge)";
     mail = "mail client";
     communication = "communication apps";

@@ -64,6 +64,7 @@ in
       "helix"
       "neovim"
       "librewolf"
+      "zen"
       "packages"
       "artcraft"
       "input-remapper"

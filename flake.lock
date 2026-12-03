@@ -296,7 +296,8 @@
         "rust-overlay": "rust-overlay",
         "snowfall-lib": "snowfall-lib",
         "treefmt-nix": "treefmt-nix",
-        "umbriel": "umbriel"
+        "umbriel": "umbriel",
+        "zen-browser": "zen-browser"
       }
     },
     "rust-overlay": {
@@ -414,6 +415,29 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796272708,
+        "narHash": "sha256-FBoohwWijCJxc6tnkBSs6j0jBmDaKogwC/FJ8mLe5ME=",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "rev": "bcbb543bca0470d9da9125d5626d7a67be4a928a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     }
