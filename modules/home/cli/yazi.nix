@@ -27,7 +27,8 @@ let
   yaziOpenZathura = mkYaziBgOpener "yazi-open-zathura" (lib.getExe pkgs.zathura);
   yaziOpenVlc = mkYaziBgOpener "yazi-open-vlc" (lib.getExe pkgs.vlc);
   yaziOpenRistretto = mkYaziBgOpener "yazi-open-ristretto" (lib.getExe pkgs.ristretto);
-  yaziOpenLibrewolf = mkYaziBgOpener "yazi-open-librewolf" (lib.getExe pkgs.librewolf);
+  # Profile path: zen comes from mine.zen (not nixpkgs).
+  yaziOpenZen = mkYaziBgOpener "yazi-open-zen" "${config.home.profileDirectory}/bin/zen-beta";
   yaziOpenXdg = mkYaziBgOpener "yazi-open-xdg" "${lib.getExe' pkgs.xdg-utils "xdg-open"}";
   yaziOpenCursor = mkYaziBgOpener "yazi-open-cursor" (lib.getExe pkgs.code-cursor);
   yaziOpenVscode = mkYaziBgOpener "yazi-open-vscode" "${lib.getExe pkgs.vscode} --new-window";
@@ -40,7 +41,7 @@ in
       yaziOpenZathura
       yaziOpenVlc
       yaziOpenRistretto
-      yaziOpenLibrewolf
+      yaziOpenZen
       yaziOpenXdg
       yaziOpenCursor
       yaziOpenVscode
@@ -162,7 +163,7 @@ in
           { run = "${lib.getExe yaziOpenRistretto} %s", desc = "Ristretto", orphan = true },
         ]
         browser = [
-          { run = "${lib.getExe yaziOpenLibrewolf} %s", desc = "LibreWolf", orphan = true },
+          { run = "${lib.getExe yaziOpenZen} %s", desc = "Zen Browser", orphan = true },
         ]
 
         [open]

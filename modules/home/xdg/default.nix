@@ -46,7 +46,7 @@ in
 
   config = lib.mkIf cfg.enable {
     home.sessionVariables = {
-      BROWSER = "librewolf";
+      BROWSER = "zen-beta";
       TERMINAL = "kitty";
       EDITOR = "hx";
     };
@@ -54,10 +54,10 @@ in
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
-        "text/html" = [ "librewolf.desktop" ];
-        "application/xhtml+xml" = [ "librewolf.desktop" ];
-        "x-scheme-handler/http" = [ "librewolf.desktop" ];
-        "x-scheme-handler/https" = [ "librewolf.desktop" ];
+        "text/html" = [ "zen-beta.desktop" ];
+        "application/xhtml+xml" = [ "zen-beta.desktop" ];
+        "x-scheme-handler/http" = [ "zen-beta.desktop" ];
+        "x-scheme-handler/https" = [ "zen-beta.desktop" ];
         "inode/directory" = [ "thunar.desktop" ];
         "application/pdf" = [ "org.pwmt.zathura-pdf-mupdf.desktop" ];
         "image/jpeg" = [ "org.xfce.ristretto.desktop" ];
