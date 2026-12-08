@@ -5,6 +5,11 @@
 # Cloudflare/Quad9); systemd-resolved points every lookup at it. Its web
 # UI is on 127.0.0.1:9000.
 #
+# Domains = ["~."] is required: without it, resolved still uses the
+# DHCP nameserver on the default-route link (e.g. the home router) for
+# general lookups, so ads bypass AdGuard even though Global DNS is set.
+# More-specific routing domains (Tailscale MagicDNS) still win.
+#
 {
   config,
   lib,
@@ -41,8 +46,11 @@ in
 
     services.resolved = {
       enable = true;
-      settings.Resolve.DNS = "127.0.0.1:5335";
-      settings.Resolve.DNSSEC = "false";
+      settings.Resolve = {
+        DNS = "127.0.0.1:5335";
+        DNSSEC = "false";
+        Domains = [ "~." ];
+      };
     };
   };
 }

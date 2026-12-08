@@ -2,8 +2,8 @@
 # networking.nix — NetworkManager
 #
 # Hostname is set per-system in systems/x86_64-linux/<host>/default.nix;
-# DNS is delegated to systemd-resolved (see dns.nix for the
-# resolver/ad-blocker setup).
+# DNS is delegated to systemd-resolved (see dns.nix — AdGuard upstream
+# plus Domains=~. so DHCP link DNS does not bypass the blocker).
 #
 {
   config,
