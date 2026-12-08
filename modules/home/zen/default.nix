@@ -212,6 +212,15 @@ in
           "privacy.clearOnShutdown_v2.cookiesAndStorage" = false;
           # No form history of any kind.
           "privacy.clearOnShutdown_v2.formdata" = true;
+
+          # Settings → Privacy: "Tell websites not to sell or share my data" (GPC).
+          "privacy.globalprivacycontrol.enabled" = true;
+          "privacy.globalprivacycontrol.pbmode.enabled" = true;
+          "privacy.globalprivacycontrol.functionality.enabled" = true;
+
+          # Disable Firefox Translations (no offer to translate pages).
+          "browser.translations.enable" = false;
+          "browser.translations.automaticallyPopup" = false;
           "browser.formfill.enable" = false;
           "extensions.formautofill.addresses.enabled" = false;
           "extensions.formautofill.creditCards.enabled" = false;
