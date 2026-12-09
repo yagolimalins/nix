@@ -13,6 +13,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }:
@@ -52,5 +53,30 @@ in
         Domains = [ "~." ];
       };
     };
+
+    # Split-DNS for the corporate network whose DHCP omits internal routing
+    # domains: when 10.83.0.30/31 is active on a link, route *.sistemafiea.com.br
+    # and *.si.int to it while keeping general lookups on AdGuard (~.).
+    networking.networkmanager.dispatcherScripts = [
+      {
+        type = "basic";
+        source = pkgs.writeShellScript "fiea-split-dns" ''
+          iface="$1"
+          action="$2"
+
+          case "$action" in
+            up|dhcp4-change|vpn-up) ;;
+            *) exit 0 ;;
+          esac
+
+          dns="''${IP4_NAMESERVERS:-} $(${pkgs.systemd}/bin/resolvectl dns "$iface" 2>/dev/null || true)"
+          case " $dns " in
+            *" 10.83.0.30 "*|*" 10.83.0.31 "*)
+              ${pkgs.systemd}/bin/resolvectl domain "$iface" "~sistemafiea.com.br" "~si.int"
+              ;;
+          esac
+        '';
+      }
+    ];
   };
 }
