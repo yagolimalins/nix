@@ -64,11 +64,6 @@ let
   rustAnalyzerConfig = {
     check = {
       command = "clippy";
-      extraArgs = [
-        "--"
-        "-W"
-        "clippy::pedantic"
-      ];
     };
   };
 

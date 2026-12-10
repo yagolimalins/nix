@@ -156,6 +156,7 @@ in
       programs.zed-editor = {
         enable = true;
         mutableUserSettings = false;
+        extraPackages = [ pkgs.taplo ];
 
         extensions = [
           "csharp"
@@ -218,11 +219,6 @@ in
           lsp.rust-analyzer.initialization_options = {
             check = {
               command = "clippy";
-              extraArgs = [
-                "--"
-                "-W"
-                "clippy::pedantic"
-              ];
             };
             completion.postfix.enable = true;
             rust.analyzerTargetDir = true;
