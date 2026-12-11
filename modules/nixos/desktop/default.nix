@@ -67,6 +67,20 @@ in
     services.udisks2.enable = true; # automount removable drives
     services.gvfs.enable = true; # trash, MTP, network mounts for Thunar
 
+    # At boot (before login), home-manager-<user>.service runs dconfSettings
+    # without XDG_RUNTIME_DIR. dconf D-Bus-activates gvfsd on a temporary bus,
+    # gvfsd-fuse falls back to ~/.gvfs, then segfaults when the bus closes —
+    # leaving a dead FUSE mount ("Connection refused") that breaks Thunar.
+    systemd.services = lib.mapAttrs' (
+      user: _:
+      lib.nameValuePair "home-manager-${user}" {
+        environment = {
+          GIO_USE_VFS = "local";
+          GVFS_DISABLE_FUSE = "1";
+        };
+      }
+    ) config.home-manager.users;
+
     services.gnome.gnome-keyring.enable = true;
     security.pam.services.greetd.enableGnomeKeyring = true;
 
