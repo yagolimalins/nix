@@ -27,7 +27,7 @@ let
     tauri = "Tauri CLI (cargo-tauri) + Linux WebKit/GTK deps";
     gtk = "GTK4/Libadwaita (Relm4, …)";
     dotnet = ".NET SDK";
-    go = "Go toolchain";
+    go = "Go toolchain + gopls (LSP)";
     flutter = "Flutter stable + Android SDK (device, no emulator)";
 
     databases = "database GUIs";

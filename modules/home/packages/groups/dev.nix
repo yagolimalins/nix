@@ -411,7 +411,10 @@ in
     })
 
     (lib.mkIf (on "go") {
-      home.packages = [ pkgs.go ];
+      home.packages = with pkgs; [
+        go
+        gopls
+      ];
     })
 
     # Single assignments so rust/gtk/wayland/dioxus/tauri groups don't clash under mkMerge.
