@@ -1,4 +1,6 @@
 # Dev package groups orchestrator — language/tool files + shared session env.
+# Named dev.nix (not default.nix): Snowfall recursively loads every
+# modules/home/**/default.nix as its own HM module.
 {
   config,
   lib,

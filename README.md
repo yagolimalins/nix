@@ -93,7 +93,7 @@ homes/x86_64-linux/<user>/         per-user overrides (wallpaper, …)
 modules/nixos|home/<name>/         → mine.<name>.enable (orchestrator when large)
 modules/home/cli/                  tools.nix, broot.nix, zellij.nix, yazi.nix
 modules/home/packages/groups/      packages per group
-modules/home/packages/groups/dev/  language buckets (rust, go, js, …) + shared helpers
+modules/home/packages/groups/dev/  language buckets + dev.nix (not default.nix)
 modules/home/theme/                orchestrator example (imports + enable)
 modules/home/helix/                languages / keybinds / settings
 modules/home/zen/                  icons / search / settings / desktop-entry

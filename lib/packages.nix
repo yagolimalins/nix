@@ -4,7 +4,9 @@
 
 let
   # Single source of truth for mine.packages.<group>.enable options.
-  packageGroups = {
+  # packages/default.nix merges options with //; a group named "enable" would
+  # clobber the orchestrator toggle — rejected below.
+  packageGroupsRaw = {
     nix = "Nix tooling (nixfmt, nixd, nil)";
     monitoring = "system monitors (btop, bottom, fastfetch) + stress (s-tui, stress-ng)";
 
@@ -44,6 +46,12 @@ let
     creator = "recording / editing";
     audio = "audio production (REAPER, Carla, LSP, TONE3000/NAM)";
   };
+
+  packageGroups =
+    if packageGroupsRaw ? enable then
+      throw "mine.packages: package group name \"enable\" is reserved"
+    else
+      packageGroupsRaw;
 
   packageGroupNames = builtins.attrNames packageGroups;
 in

@@ -16,10 +16,12 @@ let
   groupNames = lib.${namespace}.packageGroupNames;
 in
 {
+  # groups/dev uses dev.nix (not default.nix) so Snowfall does not also load
+  # it via recursive modules/home/**/default.nix discovery.
   imports = [
     ./groups/system.nix
     ./groups/desktop.nix
-    ./groups/dev
+    ./groups/dev/dev.nix
     ./groups/flutter.nix
     ./groups/apps.nix
     ./groups/media.nix

@@ -122,7 +122,11 @@ change to a generated config file shows up immediately.
 Documented so they are not "fixed" blindly — each is deliberate or out of scope.
 
 - [modules/home/packages/default.nix](modules/home/packages/default.nix) builds its options with
-  `//`, so a package group named `enable` would silently clobber the orchestrator toggle.
+  `//`, so a package group named `enable` would silently clobber the orchestrator toggle
+  ([lib/packages.nix](lib/packages.nix) rejects that name).
+- Snowfall loads every `modules/home/**/default.nix`. Under `packages/groups/`, use
+  a non-default entry (see `groups/dev/dev.nix`) — never nested `default.nix`
+  (checked in [checks/invariants](checks/invariants/default.nix)).
 - Reordering `home.packages` changes the `home-manager-path` derivation hash without changing its
   contents, because `buildEnv` takes `paths` in order.
 - `modules/home/cli/` is the one module with no `options` block; the `cli` package group gates it.
