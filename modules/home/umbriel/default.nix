@@ -7,7 +7,6 @@
 {
   config,
   lib,
-  pkgs,
   osConfig,
   namespace,
   ...
@@ -38,16 +37,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # Keyboard backlight binds only — media/brightness OSD via Noctalia.
-    home.packages = [ pkgs.brightnessctl ];
-
+    # Keyboard backlight binds need brightnessctl from the wayland package group.
     home.sessionVariables = {
       QT_IM_MODULE = "fcitx";
       XMODIFIERS = "@im=fcitx";
       GDK_BACKEND = "wayland,x11,*";
       QT_QPA_PLATFORM = "wayland;xcb";
       MOZ_ENABLE_WAYLAND = "1";
-      PRISMA_SCHEMA_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/schema-engine";
       XDG_CURRENT_DESKTOP = "umbriel";
     };
 

@@ -79,7 +79,7 @@ flake.nix                          inputs + Snowfall wiring
 install.sh                         bootstrap new hosts
 checks/                            flake checks (invariants)
 lib/                               lib.mine.* helpers (collision-checked merge)
-  modules.nix                      enable-modules
+  modules.nix                      enable-modules + modulesFromToggles
   packages.nix                     package group names + gating
   apps.nix                         Thunar / Yazi folder-open commands
   theme.nix                        Tokyo Night Storm palette + hex converters
@@ -108,7 +108,9 @@ Hosts: `thinkpad`, `laptop`, `desktop`.
 
 ## Conventions
 
-- Opt-in modules via `mine.<name>.enable`, batched with `lib.mine.enable-modules` in `*/common.nix`
+- Opt-in modules via `mine.<name>.enable`: NixOS uses `lib.mine.modulesFromToggles` in
+  `systems/common.nix` (bool map; `false` keeps stacks easy to re-enable); HM still batches
+  with `lib.mine.enable-modules` in `homes/common.nix`
 - Host facts on `mine.host.*` — shared modules read `osConfig`, not `if host ==`
 - `homes/common.nix` uses literal `mine`, not `${namespace}` (Home Manager freeformType cycle)
 - `packages/` = custom flake derivations; `mine.packages` = Home Manager user package groups

@@ -17,19 +17,19 @@ let
     editors = true;
     ides = true;
     cli = true;
-    c = true;
-    python = true;
+    c = false;
+    python = false;
     ai = true;
     vcs = true;
     js = true;
-    jvm = true;
+    jvm = false;
     rust = true;
-    dioxus = true;
-    tauri = true;
+    dioxus = false;
+    tauri = false;
     gtk = true;
-    dotnet = true;
-    go = true;
-    flutter = true;
+    dotnet = false;
+    go = false;
+    flutter = false;
 
     # apps
     databases = true;

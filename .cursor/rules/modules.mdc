@@ -7,8 +7,9 @@ alwaysApply: false
 # Module conventions
 
 One concern per directory. **Folder name must equal the option name** — `modules/home/kitty/`
-declares `mine.kitty.enable`. Enable it in `systems/common.nix` (NixOS) or `homes/common.nix`
-(Home Manager); a module with no toggle there is dead code.
+declares `mine.kitty.enable`. Wire toggles in `systems/common.nix` (NixOS bool map via
+`modulesFromToggles`) or `homes/common.nix` (HM `enable-modules` / package `packageToggles`).
+A module with no entry there stays off (default `false`).
 
 ## Skeleton
 
@@ -24,9 +25,18 @@ in
 }
 ```
 
-## Package group gating
+## NixOS layout
 
-Use the shared helper, partially applied. Never hand-roll `cfg.enable && cfg.<group>.enable`:
+- Flat `modules/nixos/<name>/` only — no `modules/nixos/dev/` bucket (would change option paths).
+- System companions for HM stacks: `jvm` (`programs.java`), `dotnet` (`DOTNET_ROOT` + nix-ld libs),
+  `ollama`. Thin `programs` = zsh + `nix-ld.enable` only.
+- `mine.host` is options-only (per-host facts), not an enable toggle in `systems/common.nix`.
+
+## Package groups (HM)
+
+- Buckets: `modules/home/packages/groups/{system,desktop,apps,media,flutter}.nix`
+- Languages: `groups/dev/*.nix` imported by `groups/dev/dev.nix` (**not** `default.nix`).
+- Gate with the shared helper — never hand-roll `cfg.enable && cfg.<group>.enable`:
 
 ```nix
 on = lib.${namespace}.packageGroupOn config.${namespace}.packages;   # then: on "rust"
@@ -34,23 +44,17 @@ on = lib.${namespace}.packageGroupOn config.${namespace}.packages;   # then: on 
 
 ## Splitting a large module
 
-Follow `modules/home/theme/default.nix`: `default.nix` holds `imports` plus the options
-declaration, and each submodule owns one tool and repeats the same gate. `modules/home/cli/`
-is the other example (`tools.nix`, `broot.nix`, `zellij.nix`, `yazi.nix`).
+Follow `modules/home/theme/default.nix`: `default.nix` holds `imports` + options; each submodule
+repeats the same gate. Do not invent `mine.<sub>.enable` only to split a file.
 
 ## The one exception
 
-`modules/home/cli/` declares **no** `options` block and is absent from `homes/common.nix`. It is
-gated entirely by `mine.packages.cli.enable`, and every submodule repeats that gate:
-
-```nix
-on = lib.${namespace}.packageGroupOn config.${namespace}.packages "cli";
-```
-
-Do not "fix" this by adding a `mine.cli.enable` option.
+`modules/home/cli/` has **no** `options` block and is absent from `homes/common.nix`. Gated by
+`mine.packages.cli.enable` only — do not add `mine.cli.enable`.
 
 ## Other
 
 - Read host facts from `mine.host.*` via `osConfig`. Never branch on `if hostname == …`.
-- Take colors from `lib.${namespace}.palette` and its hex converters, not inline literals.
-- Packages belong in `modules/home/packages/groups/<group>.nix`, not in feature modules.
+- Colors from `lib.${namespace}.palette` + hex converters, not inline literals.
+- User packages go in package groups, not random feature modules. Keep stack ownership clear
+  (e.g. Prisma env in `js`, not the compositor).

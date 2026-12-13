@@ -1,14 +1,13 @@
 #
-# programs.nix — System-wide programs
+# programs.nix — Login shell + unpatched dynamic linker
 #
-# Things that need a NixOS module (not just a package): the JDK,
-# nix-ld so unpatched dynamic binaries (e.g. .NET tooling) can run, and
-# Zsh (must be registered in /etc/shells for it to be a valid login shell).
+# Zsh must be registered in /etc/shells for it to be a valid login shell.
+# nix-ld lets unpatched dynamic binaries (e.g. .NET tooling) run; library
+# lists for specific stacks live in their companion modules (mine.dotnet).
 #
 {
   config,
   lib,
-  pkgs,
   namespace,
   ...
 }:
@@ -17,24 +16,10 @@ let
   cfg = config.${namespace}.programs;
 in
 {
-  options.${namespace}.programs.enable = lib.mkEnableOption "JDK, nix-ld and Zsh registration";
+  options.${namespace}.programs.enable = lib.mkEnableOption "nix-ld and Zsh registration";
 
   config = lib.mkIf cfg.enable {
     programs.zsh.enable = true; # registers zsh in /etc/shells
-
-    programs.java = {
-      enable = true;
-      package = pkgs.jdk25;
-    };
-
     programs.nix-ld.enable = true;
-    programs.nix-ld.libraries = with pkgs; [
-      dotnet-sdk_10
-      stdenv.cc.cc
-      openssl
-      zlib
-      curl
-      icu
-    ];
   };
 }

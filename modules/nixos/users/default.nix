@@ -58,10 +58,5 @@ in
       extraGroups = cfg.extraGroups;
       packages = [ ];
     });
-
-    environment.sessionVariables = {
-      DOTNET_ROOT = "${pkgs.dotnet-sdk_10}";
-      PATH = [ "$HOME/.dotnet/tools" ];
-    };
   };
 }

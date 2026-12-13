@@ -17,11 +17,19 @@ for architecture and [README.md](../../README.md) for the layout.
 - Reformat or "tidy" files unrelated to the task. `nix fmt` covers the whole tree; unrelated
   churn it produces is pre-existing drift and does not belong in your diff.
 - Delete a comment documenting an upstream bug, link flag, schema path, or ordering requirement.
+- Delete toggle keys to "disable" stacks — set `false` in `systems/common.nix` /
+  `homes/common.nix` package toggles so re-enable stays a boolean flip.
+- Add nested `default.nix` under `modules/home/packages/groups/` (Snowfall double-loads it).
 
 ## Always
 
 - `git add` new files. Flakes ignore untracked paths, so a new module does not exist as far as
   `nix flake check` is concerned until it is staged.
+- NixOS stacks: `lib.mine.modulesFromToggles` in `systems/common.nix`. HM modules:
+  `enable-modules` in `homes/common.nix`. Package groups: `packageToggles` +
+  `packageGroupsFromToggles` (exact key match with `lib.mine.packageGroups`).
+- Pair NixOS companions with HM groups when both exist (`jvm`, `dotnet`, `artcraft`). Toggle
+  both sides together. `mine.ollama` is independent of HM `ai`.
 
 ## Never run (user does these locally)
 

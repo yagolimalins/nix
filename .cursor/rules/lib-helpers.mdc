@@ -11,7 +11,7 @@ its concern, then register the `import` in the `parts` list in `lib/default.nix`
 
 | Concern | File |
 | --- | --- |
-| Module enable batching (`enable-modules`) | `modules.nix` |
+| `enable-modules`, `modulesFromToggles` | `modules.nix` |
 | Package group names, `packageGroupOn`, toggles | `packages.nix` |
 | Terminal / Thunar / Yazi launch commands | `apps.nix` |
 | Palette, hex converters, theme string builders | `theme.nix` |
@@ -22,23 +22,15 @@ its concern, then register the `import` in the `parts` list in `lib/default.nix`
 ## Rules
 
 - **Names must be unique across all files.** `lib/default.nix` folds the parts and throws on
-  duplicate attribute names rather than letting one silently shadow another. A collision is a build
-  error, not a subtle bug — keep it that way.
-- **Launch command strings belong in `apps.nix`**, not `packages.nix`. `packages.nix` is package
-  group metadata and gating only.
+  duplicate attribute names rather than letting one silently shadow another.
+- **`modulesFromToggles`** maps `{ name = bool; … }` → `{ name.enable = bool; … }` for
+  `systems/common.nix`. Prefer it over deleting keys from an `enable-modules` list.
+- **`enable-modules`** remains for HM module lists in `homes/common.nix` (all-true batch).
+- **Launch command strings belong in `apps.nix`**, not `packages.nix`.
 - **`packages.nix` must keep its `{ lib, ... }` signature and export `packageGroupNames`.**
-  `install.sh` imports it standalone, outside the flake:
-
-```nix
-packages = import ${repo_root}/lib/packages.nix { lib = pkgs.lib; };
-```
-
-  Changing the signature or dropping `packageGroupNames` breaks fresh installs (`install.sh` dies
-  instead of falling back).
-- **`caches.nix` must keep its `{ lib, ... }` signature and export `binaryCaches`.** `install.sh`
-  and `modules/nixos/nix` both read it — edit keys in one place only.
+  `install.sh` imports it standalone, outside the flake.
+- **`caches.nix` must keep its `{ lib, ... }` signature and export `binaryCaches`.**
 - **`packageGroupsFromToggles` requires an exact key match** with `packageGroupNames`. Adding a
-  group means updating the shared toggles in `homes/common.nix`.
+  group means updating the shared toggles in `homes/common.nix`. Reject group name `enable`.
 - **Use the existing hex converters** from `theme.nix` — `hexBare`, `hexToRgbFunc`.
-  Do not inline `builtins.substring` or `lib.removePrefix` on palette colors in a module.
-- Do not add a helper with no consumer. Dead helpers were removed deliberately.
+- Do not add a helper with no consumer.

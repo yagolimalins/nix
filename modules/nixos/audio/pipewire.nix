@@ -2,6 +2,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }:
@@ -16,6 +17,10 @@ in
     ############################################################
 
     services.pulseaudio.enable = false;
+
+    # pw-jack / JACK apps (e.g. REAPER) against PipeWire.
+    environment.systemPackages = [ pkgs.pipewire.jack ];
+
 
     services.pipewire = {
       enable = true;

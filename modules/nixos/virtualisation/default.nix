@@ -1,10 +1,9 @@
 #
-# virtualisation.nix — Containers, VMs and local AI
+# virtualisation.nix — Containers and VMs
 #
 # Docker as the container runtime (also the OCI-containers backend used by
-# postgresql.nix and sqlserver.nix), libvirt/QEMU/KVM + virt-manager for VMs, plus a local
-# Ollama service. Docker + Postgres both start at boot. Ollama: start with
-# `sudo systemctl start ollama`.
+# postgresql.nix and sqlserver.nix), plus libvirt/QEMU/KVM + virt-manager.
+# Docker starts at boot. Local Ollama lives in mine.ollama.
 #
 {
   config,
@@ -19,7 +18,7 @@ let
 in
 {
   options.${namespace}.virtualisation.enable =
-    lib.mkEnableOption "Docker, libvirt/QEMU/KVM, virt-manager and local Ollama";
+    lib.mkEnableOption "Docker, libvirt/QEMU/KVM and virt-manager";
 
   config = lib.mkIf cfg.enable {
     virtualisation.docker = {
@@ -81,10 +80,5 @@ in
         virsh pool-autostart default
       '';
     };
-
-    services.ollama.enable = true;
-
-    # Ollama does not autostart on boot — start manually when needed.
-    systemd.services.ollama.wantedBy = lib.mkForce [ ];
   };
 }

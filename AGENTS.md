@@ -31,7 +31,7 @@ list there.
 
 | Concern | File |
 | --- | --- |
-| Module enable batching | [lib/modules.nix](lib/modules.nix) |
+| Module enable batching (`enable-modules`, `modulesFromToggles`) | [lib/modules.nix](lib/modules.nix) |
 | Package group names, `packageGroupOn` | [lib/packages.nix](lib/packages.nix) |
 | Terminal / Thunar / Yazi launch commands | [lib/apps.nix](lib/apps.nix) |
 | Palette and hex converters | [lib/theme.nix](lib/theme.nix) |
@@ -41,15 +41,22 @@ list there.
 
 Everything else:
 
-- **New module** — `modules/nixos/<name>/` or `modules/home/<name>/`, then enable it in
-  [systems/common.nix](systems/common.nix) or [homes/common.nix](homes/common.nix).
+- **New NixOS module** — `modules/nixos/<name>/` (flat; folder = `mine.<name>`), then add a
+  `true`/`false` entry in the `moduleToggles` map in [systems/common.nix](systems/common.nix)
+  (`modulesFromToggles`). Prefer `false` over deleting a key when disabling.
+- **New HM module** — `modules/home/<name>/`, then add the name to `enable-modules` in
+  [homes/common.nix](homes/common.nix).
 - **New package in an existing group** — `modules/home/packages/groups/<group>.nix`
-  (or under `groups/dev/` for language buckets).
+  (or under `groups/dev/` for language buckets; orchestrator is `dev.nix`, never nested
+  `default.nix` under `groups/`).
 - **New package group** — add the name and description to `packageGroups` in
   [lib/packages.nix](lib/packages.nix), then add an explicit `true`/`false` entry in
   [homes/common.nix](homes/common.nix) (`packageGroupsFromToggles` requires an exact match).
 - **Custom derivation** — top-level `packages/`. This is a flake output and is unrelated to
   `mine.packages`, which is the Home Manager user package groups.
+- **NixOS ↔ HM companions** — system env that pairs with a package group (`jvm`, `dotnet`,
+  `artcraft`) needs both toggles. Do not fold NixOS companions under a fictional
+  `modules/nixos/dev/` tree.
 
 ## Module skeleton
 
@@ -133,3 +140,6 @@ Documented so they are not "fixed" blindly — each is deliberate or out of scop
 - NixOS `mine.artcraft` (Flatpak daemon) and HM `mine.artcraft` (suite install) are both
   enabled in `*/common.nix`. Enabling only the HM side without the NixOS toggle leaves
   Flatpak unavailable.
+- NixOS `mine.jvm` / `mine.dotnet` pair with HM package groups `jvm` / `dotnet` the same
+  way: system JDK / `DOTNET_ROOT`+nix-ld libs on NixOS, Maven/SDK on HM. Toggle both sides
+  together. NixOS `mine.ollama` is independent of HM `ai` (CLI agents only).

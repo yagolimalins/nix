@@ -102,7 +102,6 @@ in
       zip
       unzip
       unrar
-      pipewire.jack
       # gvfsd-network spawns `wsdd` for Windows host discovery (wsdd://).
       wsdd
     ];
