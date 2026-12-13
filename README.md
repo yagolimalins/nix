@@ -19,7 +19,8 @@ Alternative:
 sudo nixos-rebuild switch --flake ~/.nix#thinkpad
 ```
 
-Toggle installed software in `homes/common.nix` (shared by every user). Group names live in `lib/packages.nix`. Format changed files with `nix fmt`.
+Toggle NixOS stacks in `systems/common.nix` (`moduleToggles`) and user packages in
+`homes/common.nix` (`packageToggles`). Group names: `lib/packages.nix`. Format with `nix fmt`.
 
 ## Screenshots
 
@@ -31,13 +32,15 @@ Toggle installed software in `homes/common.nix` (shared by every user). Group na
 
 From a minimal NixOS system, run `./install.sh` at the repo root. It:
 
-1. Generates `systems/<arch>/<host>/hardware-configuration.nix` (strips Docker/Podman overlay mounts)
+1. Generates `systems/<arch>/<host>/hardware-configuration.nix` (strips Docker/Podman overlay mounts if present)
 2. Scaffolds host and user dirs if missing — never overwrites an existing host `default.nix`
-3. Enables flakes in `~/.config/nix/nix.conf`
+3. Enables flakes + Noctalia/Umbriel Cachix in `~/.config/nix/nix.conf`
 4. Creates Lanzaboote Secure Boot keys when appropriate
-5. Runs `nixos-rebuild switch --flake .#<host>`
+5. Runs `nixos-rebuild switch --flake .#<host>` (use `nh os switch` afterwards)
 
-Requires a git repository; the script `git add`s new files because flakes ignore untracked paths.
+Shared software lives in `systems/common.nix` (`moduleToggles`) and `homes/common.nix`
+(`packageToggles`) — the installer does not rewrite those. Requires a git repository; the
+script `git add`s new files because flakes ignore untracked paths.
 
 BIOS or no ESP at `/boot` → scaffolds GRUB. VMs default to `secureBoot = false`.
 

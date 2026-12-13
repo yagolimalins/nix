@@ -28,7 +28,7 @@ its concern, then register the `import` in the `parts` list in `lib/default.nix`
 - **`enable-modules`** remains for HM module lists in `homes/common.nix` (all-true batch).
 - **Launch command strings belong in `apps.nix`**, not `packages.nix`.
 - **`packages.nix` must keep its `{ lib, ... }` signature and export `packageGroupNames`.**
-  `install.sh` imports it standalone, outside the flake.
+  `checks/invariants` imports it standalone (outside the flake eval of modules).
 - **`caches.nix` must keep its `{ lib, ... }` signature and export `binaryCaches`.**
 - **`packageGroupsFromToggles` requires an exact key match** with `packageGroupNames`. Adding a
   group means updating the shared toggles in `homes/common.nix`. Reject group name `enable`.

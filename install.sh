@@ -3,16 +3,23 @@
 #
 #   ./install.sh
 #
+# Architecture (do not hardcode stacks into host/user scaffolds):
+#   systems/common.nix  — NixOS mine.* via lib.mine.modulesFromToggles (bool map)
+#   homes/common.nix    — HM modules (enable-modules) + packageToggles
+#   Host/user default.nix — hostname, hardware, mine.host / wallpaper only
+#
 # What it does:
 #   1. Detect EFI+ESP vs BIOS/VM boot needs
-#   2. Generate hardware-configuration.nix (strips Docker/Podman overlays)
+#   2. Generate hardware-configuration.nix (strips Docker/Podman overlays if present)
 #   3. Scaffold systems/<arch>/<host>/ and homes/<arch>/<user>/ if missing
 #   4. Enable flakes + Noctalia/Umbriel Cachix (before first compile)
 #   5. Clear the installing user's nix profile (avoids HM activation clashes)
 #   6. nixos-rebuild switch --flake .#<host> (with cache --option flags)
+#      (nh may not exist yet on a minimal install; use nh os switch afterwards)
 #
 # What it does NOT do:
-#   - Rewrite an existing systems/.../default.nix (edit boot options yourself)
+#   - Rewrite an existing systems/.../default.nix (edit boot / mine.host yourself)
+#   - Change systems/common.nix or homes/common.nix toggles (edit those to opt stacks)
 #   - Enroll Secure Boot keys into firmware (prints the one-time steps)
 set -euo pipefail
 
@@ -286,6 +293,8 @@ echo -e "  Bootstrap a host from this Snowfall flake."
 echo ""
 
 [[ -f flake.nix ]] || die "Run from the repository root (flake.nix missing)."
+[[ -f systems/common.nix ]] || die "Missing systems/common.nix (NixOS moduleToggles)."
+[[ -f homes/common.nix ]] || die "Missing homes/common.nix (HM modules + packageToggles)."
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 \
     || die "Not a git repository. Flakes ignore untracked files — clone or git init first."
 
@@ -381,6 +390,7 @@ if [[ ! -f "$DEFAULT_FILE" ]]; then
 
   networking.hostName = "${HOST}";
 
+  # Shared NixOS stacks: systems/common.nix (moduleToggles — flip bools, do not delete keys).
   # Dual monitor (ultrawide + laptop panel) — add to imports above:
   # (lib.\${namespace}.dualMonitorHostModule "HDMI-A-1")
 EOF
@@ -413,7 +423,9 @@ if [[ -f "$HOME_DEFAULT" ]]; then
     success "Keeping existing ${HOME_DEFAULT}"
 else
     cat >"$HOME_DEFAULT" <<EOF
-# Username = directory name. Shared modules + package groups: homes/common.nix.
+# Username = directory name (must match the Unix user).
+# Shared HM modules + packageToggles: homes/common.nix.
+# Shared NixOS stacks: systems/common.nix (moduleToggles).
 { ... }:
 
 {
@@ -550,4 +562,7 @@ fi
 echo ""
 success "Finished for host ${BOLD}${HOST}${RESET}."
 echo -e "  Later: ${BOLD}nh os switch -H ${HOST}${RESET}  or  ${BOLD}sudo nixos-rebuild switch --flake .#${HOST}${RESET}"
+echo -e "  NixOS stacks:  ${BOLD}systems/common.nix${RESET}  (moduleToggles — e.g. virtualisation, ollama, jvm)"
+echo -e "  User packages: ${BOLD}homes/common.nix${RESET}  (packageToggles — e.g. rust, flutter, ides)"
+echo -e "  Companions: toggle NixOS + HM together for ${BOLD}jvm${RESET} / ${BOLD}dotnet${RESET} / ${BOLD}artcraft${RESET}."
 echo ""
