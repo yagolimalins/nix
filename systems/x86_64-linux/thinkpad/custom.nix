@@ -2,7 +2,11 @@
 { ... }:
 
 {
-  boot.initrd.availableKernelModules = [ "usbhid" ];
+  # i915 in initrd + fastboot: keep firmware mode into Plymouth/greeter (fewer modesets).
+  boot.initrd.availableKernelModules = [
+    "usbhid"
+    "i915"
+  ];
   boot.initrd.kernelModules = [ "i915" ];
   boot.kernelParams = [
     "i915.fastboot=1"
@@ -108,15 +112,16 @@
     ];
   };
 
+  # Apply USB denylist before the greeter so the Compx 2.4G receiver
+  # (25a7:fa70 — keyboard + mouse) is not autosuspended mid-handoff.
   systemd.services.tlp-usb = {
     description = "Apply TLP USB autosuspend settings";
-    after = [
-      "tlp.service"
-      "graphical.target"
-    ];
-    wantedBy = [ "graphical.target" ];
+    after = [ "tlp.service" ];
+    requires = [ "tlp.service" ];
+    wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
+      RemainAfterExit = true;
       ExecStart = "/run/current-system/sw/bin/tlp usb";
     };
   };

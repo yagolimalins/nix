@@ -51,12 +51,16 @@ in
       enable = true;
       settings = {
         general = {
+          # Noctalia + input-remapper immediately (delayed remapper misses the
+          # Compx 2.4G receiver on boot). Defer only fcitx / host session hooks.
           autostart = [
             "noctalia"
-            "fcitx5 -d"
           ]
           ++ cfg.extraAutostart
-          ++ hostCfg.sessionAutostart;
+          ++ [
+            "bash -c 'sleep 1; fcitx5 -d'"
+          ]
+          ++ map (cmd: "bash -c ${lib.escapeShellArg "sleep 1; ${cmd}"}") hostCfg.sessionAutostart;
           mod_key = "Super";
           show_cheatsheet = false;
         };

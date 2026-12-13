@@ -64,21 +64,37 @@ in
       {
         boot = {
           kernelPackages = pkgs.linuxPackages_latest;
+
+          # Silent boot/shutdown; Plymouth uses the stock NixOS theme (bgrt).
+          consoleLogLevel = 0;
           kernelParams = [
             "quiet"
+            "splash"
             "loglevel=3"
+            "nosgx" # Intel SGX off/unsupported — suppress console spam on T480/etc.
+            "rd.systemd.show_status=false"
+            "rd.udev.log_level=3"
+            "udev.log_priority=3"
+            "vt.global_cursor_default=0"
           ];
+
+          plymouth.enable = true;
 
           tmp.useTmpfs = true;
 
           kernel.sysctl."vm.swappiness" = 180;
         };
 
+        systemd.settings.Manager.DefaultStandardOutput = "journal";
+        systemd.settings.Manager.DefaultStandardError = "journal";
+
         hardware.enableRedistributableFirmware = true;
       }
 
       (lib.mkIf cfg.efi {
         boot.loader = {
+          # Hold Space (or spam keys) at firmware/boot to open the generation picker.
+          timeout = 0;
           efi.canTouchEfiVariables = true;
           systemd-boot = {
             enable = lib.mkForce (!(cfg.secureBoot));
@@ -99,6 +115,7 @@ in
 
       (lib.mkIf (!cfg.efi) {
         boot.loader = {
+          timeout = 0;
           efi.canTouchEfiVariables = false;
           systemd-boot.enable = lib.mkForce false;
           grub = {

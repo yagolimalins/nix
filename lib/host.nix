@@ -4,16 +4,18 @@
 let
   # Shared dual-monitor layout: ultrawide above, laptop below.
   # workspace_axis = horizontal → workspace switch slides left/right.
+  # Omit explicit mode (Umbriel default = preferred) so the first commit can
+  # keep the greeter/firmware mode when it already matches — fewer full modesets.
   mkDualOutputs =
     externalName:
     {
       ${externalName} = {
-        mode = "2560x1080@60";
         position = [
           0
           0
         ];
         scale = 1.0;
+        bit_depth = 8;
         # Fixed inventory so empty workspaces keep their numbers (dynamic prunes/renumbers).
         workspaces = 5;
         workspace_axis = "horizontal";
@@ -21,12 +23,12 @@ let
         layout.mode = "dwindle";
       };
       "eDP-1" = {
-        mode = "1920x1080@60";
         position = [
           320
           1080
         ];
         scale = 1.0;
+        bit_depth = 8;
         # Built-in panel: connector name is stable (identity is "LG Display 0x0521 Unknown").
         workspaces = 5;
         workspace_axis = "horizontal";
