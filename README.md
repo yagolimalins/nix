@@ -90,11 +90,19 @@ systems/common.nix                 shared NixOS mine.* toggles
 systems/x86_64-linux/<host>/       hostname, hardware, mine.host facts
 homes/common.nix                   shared HM mine.* toggles + package groups
 homes/x86_64-linux/<user>/         per-user overrides (wallpaper, …)
-modules/nixos|home/<name>/         → mine.<name>.enable
+modules/nixos|home/<name>/         → mine.<name>.enable (orchestrator when large)
 modules/home/cli/                  tools.nix, broot.nix, zellij.nix, yazi.nix
 modules/home/packages/groups/      packages per group
+modules/home/packages/groups/dev/  language buckets (rust, go, js, …) + shared helpers
+modules/home/theme/                orchestrator example (imports + enable)
+modules/home/helix/                languages / keybinds / settings
+modules/home/zen/                  icons / search / settings / desktop-entry
+modules/home/noctalia/             shell / bar / lockscreen / plugins
+modules/home/umbriel/              binds / window-rules (+ outputs in default)
+modules/nixos/audio/               realtime / pipewire / wireplumber
 packages/                          custom derivations (≠ mine.packages)
 ```
+
 
 Hosts: `thinkpad`, `laptop`, `desktop`.
 
@@ -105,4 +113,6 @@ Hosts: `thinkpad`, `laptop`, `desktop`.
 - `homes/common.nix` uses literal `mine`, not `${namespace}` (Home Manager freeformType cycle)
 - `packages/` = custom flake derivations; `mine.packages` = Home Manager user package groups
 - `modules/home/cli/` is the one module with no `mine.<name>.enable` — the `cli` package group gates it
+- **Orchestrator pattern** — if a module grows past ~150–200 lines or has ≥2 clear concerns, split like `theme/`: `default.nix` holds `imports` + `options.*.enable`; each submodule repeats the same `mkIf` gate. Do **not** invent a new `mine.<sub>` option just to split a file.
+- `git add` new files (flakes ignore untracked paths); avoid tree-wide `nix fmt` churn in unrelated PRs
 - stateVersion `26.11` · format with `nix fmt` (treefmt + nixfmt)

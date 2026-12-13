@@ -43,7 +43,8 @@ Everything else:
 
 - **New module** — `modules/nixos/<name>/` or `modules/home/<name>/`, then enable it in
   [systems/common.nix](systems/common.nix) or [homes/common.nix](homes/common.nix).
-- **New package in an existing group** — `modules/home/packages/groups/<group>.nix`.
+- **New package in an existing group** — `modules/home/packages/groups/<group>.nix`
+  (or under `groups/dev/` for language buckets).
 - **New package group** — add the name and description to `packageGroups` in
   [lib/packages.nix](lib/packages.nix), then add an explicit `true`/`false` entry in
   [homes/common.nix](homes/common.nix) (`packageGroupsFromToggles` requires an exact match).
@@ -73,6 +74,13 @@ on = lib.${namespace}.packageGroupOn config.${namespace}.packages;   # then: on 
 Split a large module with the orchestrator pattern used by
 [modules/home/theme/default.nix](modules/home/theme/default.nix): `default.nix` holds `imports`
 plus the options declaration, and each submodule owns one concern and repeats the same gate.
+
+When to split: ~150–200+ lines **or** ≥2 clear concerns (e.g. Helix languages vs keybinds).
+Do **not** create a new `mine.<sub>` option only to split a file — keep the parent
+`mine.<name>.enable` (or the existing package-group gate) and repeat that gate in each
+submodule. Same rule for `packages/groups/dev/`: language files still use `on "rust"`,
+`on "go"`, etc.; group names in [lib/packages.nix](lib/packages.nix) stay unchanged.
+Preserve footgun comments; `git add` new files before any flake eval.
 
 ## Verifying a change
 
