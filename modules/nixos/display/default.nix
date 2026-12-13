@@ -57,6 +57,9 @@ in
           enable = true;
           settings = {
             session.default = "Umbriel";
+            # Match Umbriel host scales (1.0). Without this the greeter
+            # auto-scales from EDID DPI and UI/cursor look oversized vs Noctalia.
+            output.scale = 1.0;
             appearance = {
               scheme = "Synced";
               theme_mode = "dark";
