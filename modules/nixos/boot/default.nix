@@ -65,28 +65,20 @@ in
         boot = {
           kernelPackages = pkgs.linuxPackages_latest;
 
-          # Silent boot/shutdown; Plymouth uses the stock NixOS theme (bgrt).
-          consoleLogLevel = 0;
-          kernelParams = [
-            "quiet"
-            "splash"
-            "loglevel=3"
-            "nosgx" # Intel SGX off/unsupported — suppress console spam on T480/etc.
-            "rd.systemd.show_status=false"
-            "rd.udev.log_level=3"
-            "udev.log_priority=3"
-            "vt.global_cursor_default=0"
-          ];
-
-          plymouth.enable = true;
+          # Stock console boot logs until the greeter; no Plymouth splash.
+          plymouth.enable = false;
 
           tmp.useTmpfs = true;
 
           kernel.sysctl."vm.swappiness" = 180;
         };
 
-        systemd.settings.Manager.DefaultStandardOutput = "journal";
-        systemd.settings.Manager.DefaultStandardError = "journal";
+        systemd.settings.Manager = {
+          DefaultStandardOutput = "journal";
+          DefaultStandardError = "journal";
+          # Default is 10min; opening the HW watchdog prints "did not stop!" on shutdown.
+          RebootWatchdogSec = "off";
+        };
 
         hardware.enableRedistributableFirmware = true;
       }

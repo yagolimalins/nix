@@ -2,13 +2,22 @@
 { ... }:
 
 {
-  # i915 in initrd + fastboot: keep firmware mode into Plymouth/greeter (fewer modesets).
+  # i915 in initrd + fastboot: fewer modesets into the greeter.
+  # bgrt_disable: avoid Lenovo OEM logo flash between greeter and Umbriel.
+  # nowatchdog + iTCO blacklist: kill "watchdog did not stop!" on shutdown.
   boot.initrd.availableKernelModules = [
     "usbhid"
     "i915"
   ];
   boot.initrd.kernelModules = [ "i915" ];
+  boot.blacklistedKernelModules = [
+    "iTCO_wdt"
+    "iTCO_vendor_support"
+  ];
   boot.kernelParams = [
+    "bgrt_disable"
+    "nosgx" # Intel SGX off/unsupported — suppress console spam on T480.
+    "nowatchdog"
     "i915.fastboot=1"
     "i915.enable_psr=2"
     "i915.enable_fbc=1"
