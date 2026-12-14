@@ -42,6 +42,12 @@ in
             "https://dns10.quad9.net/dns-query"
           ];
         };
+        # iQIYI/iq.com: blocklists sinkhole video + anti-fraud hosts (HAR: amp4/cooksdk → 0.0.0.0).
+        user_rules = [
+          "@@||data.video.iq.com^$important"
+          "@@||pcw-data.video.iqiyi.com^$important"
+          "@@||security.iq.com^$important"
+        ];
       };
     };
 
