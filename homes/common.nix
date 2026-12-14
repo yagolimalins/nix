@@ -36,7 +36,7 @@ let
     api = true;
     office = false;
     notes = false;
-    learning = false;
+    learning = true;
     browsers = true;
     proton = true;
     mail = true;

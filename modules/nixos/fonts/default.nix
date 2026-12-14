@@ -2,8 +2,8 @@
 # fonts.nix — System fonts
 #
 # Inter for UI (GTK/Qt/LibreWolf), Noto CJK/emoji as fallback,
-# Fira Code + JetBrains Mono Nerd Fonts for terminal/IDEs, Symbols Nerd Font
-# for bar icons.
+# LXGW WenKai for Anki hanzi, Fira Code + JetBrains Mono Nerd Fonts for
+# terminal/IDEs, Symbols Nerd Font for bar icons.
 #
 {
   config,
@@ -41,6 +41,7 @@ in
         nerd-fonts.jetbrains-mono
         nerd-fonts.symbols-only
         notoCjkShallow
+        lxgw-wenkai
       ];
       fontconfig.defaultFonts = {
         sansSerif = [

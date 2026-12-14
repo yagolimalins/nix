@@ -10,6 +10,7 @@
 let
   cfg = config.${namespace}.packages;
   on = lib.${namespace}.packageGroupOn cfg;
+  ankiRecolorStorm = import ./anki.nix { inherit lib namespace; };
 in
 {
   config = lib.mkMerge [
@@ -36,7 +37,14 @@ in
     })
 
     (lib.mkIf (on "learning") {
-      home.packages = [ pkgs.anki ];
+      home.packages = [
+        (pkgs.anki.withAddons [
+          pkgs.ankiAddons.anki-connect
+          (pkgs.ankiAddons.recolor.withConfig {
+            config = ankiRecolorStorm;
+          })
+        ])
+      ];
     })
 
     (lib.mkIf (on "browsers") {
