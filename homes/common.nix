@@ -17,7 +17,7 @@ let
     editors = true;
     ides = true;
     cli = true;
-    c = false;
+    c = true;
     python = false;
     ai = true;
     vcs = true;
