@@ -27,6 +27,11 @@ in
       "privacy.globalprivacycontrol.pbmode.enabled" = true;
       "privacy.globalprivacycontrol.functionality.enabled" = true;
 
+      # iQIYI PT dub: audio track is http://akmcdnoversea… (ssl=0) on an https page.
+      # HTTPS-Only upgrade fails (bad CDN cert); mixed-active block then kills the fetch.
+      "dom.security.https_only_mode" = false;
+      "security.mixed_content.block_active_content" = false;
+
       # Disable Firefox Translations (no offer to translate pages).
       "browser.translations.enable" = false;
       "browser.translations.automaticallyPopup" = false;
