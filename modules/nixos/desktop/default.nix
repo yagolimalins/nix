@@ -14,8 +14,8 @@
 
 let
   cfg = config.${namespace}.desktop;
-  themeName = lib.${namespace}.gtkStormThemeName;
-  iconName = lib.${namespace}.numixSquareThemeName;
+  themeName = lib.${namespace}.gtkThemeName;
+  iconName = lib.${namespace}.iconThemeName;
   cursor = lib.${namespace}.cursorTheme;
   gtkTheme = pkgs.whitesur-gtk-theme.override {
     colorVariants = [ "dark" ];

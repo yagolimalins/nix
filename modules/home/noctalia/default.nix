@@ -32,7 +32,7 @@ in
       systemd.enable = false;
 
       # Same WhiteSur colors as mine.theme / Umbriel chrome.
-      customPalettes.mine-storm = lib.${namespace}.mkNoctaliaStormPalette palette;
+      customPalettes.mine-whitesur = lib.${namespace}.mkNoctaliaPalette palette;
     };
   };
 }

@@ -16,7 +16,7 @@ let
   hx = "${config.home.profileDirectory}/bin/hx";
   rgb = lib.${namespace}.hexToRgbFunc;
 
-  brootStormSkin = {
+  brootSkin = {
     default = "${rgb palette.text} ${rgb palette.bg}";
     tree = "${rgb palette.muted} none";
     parent = "${rgb palette.muted} none";
@@ -100,7 +100,7 @@ in
         ];
       }
       // lib.optionalAttrs themeCfg.enable {
-        skin = brootStormSkin;
+        skin = brootSkin;
         syntax_theme = "OceanDark";
       };
     };

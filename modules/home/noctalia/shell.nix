@@ -55,7 +55,7 @@ in
       theme = {
         mode = "dark";
         source = "custom";
-        custom_palette = "mine-storm";
+        custom_palette = "mine-whitesur";
       };
 
       wallpaper = {

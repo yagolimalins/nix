@@ -17,7 +17,7 @@ let
   };
 
   gtkThemeConfig = {
-    name = lib.${namespace}.gtkStormThemeName;
+    name = lib.${namespace}.gtkThemeName;
     package = gtkTheme;
   };
 in
@@ -50,7 +50,7 @@ in
       };
       theme = gtkThemeConfig;
       iconTheme = {
-        name = lib.${namespace}.numixSquareThemeName;
+        name = lib.${namespace}.iconThemeName;
         package = pkgs.whitesur-icon-theme;
       };
       cursorTheme = {

@@ -16,7 +16,7 @@ let
   pkgCfg = config.${namespace}.packages;
   on = lib.${namespace}.packageGroupOn pkgCfg;
 
-  vscodeSettings = lib.${namespace}.vscodeTokyoNightSettings;
+  vscodeSettings = lib.${namespace}.vscodeThemeSettings;
 
   # Default profile is HM-managed; this script only touches User/profiles/*.
   applyProfileThemesScript = pkgs.writeShellScript "vscode-apply-profile-themes" ''

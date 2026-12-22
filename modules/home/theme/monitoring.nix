@@ -18,10 +18,10 @@ in
       # Package comes from mine.packages.monitoring.
       package = null;
       settings = {
-        color_theme = "mine-storm";
+        color_theme = "mine-whitesur";
         theme_background = true;
       };
-      themes.mine-storm = lib.${namespace}.mkBtopStormTheme palette;
+      themes.mine-whitesur = lib.${namespace}.mkBtopTheme palette;
     };
 
     programs.fastfetch = {

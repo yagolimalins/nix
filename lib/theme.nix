@@ -36,7 +36,7 @@ in
     in
     "rgb(${dec (builtins.substring 0 2 h)}, ${dec (builtins.substring 2 2 h)}, ${dec (builtins.substring 4 2 h)})";
 
-  vscodeTokyoNightSettings = {
+  vscodeThemeSettings = {
     "workbench.colorTheme" = "Default Dark Modern";
     "workbench.preferredDarkColorTheme" = "Default Dark Modern";
     "window.autoDetectColorScheme" = false;
@@ -106,8 +106,8 @@ in
     "colors"
   ];
 
-  mkBtopStormTheme = p: ''
-    # Theme: mine-storm (WhiteSur dark palette)
+  mkBtopTheme = p: ''
+    # Theme: mine-whitesur (WhiteSur dark palette)
     theme[main_bg]="${p.bg}"
     theme[main_fg]="${p.text}"
     theme[title]="${p.text}"
@@ -147,44 +147,17 @@ in
     theme[upload_end]="${p.urgent}"
   '';
 
-  # VS Code profile extensions.json entry for enkia.tokyo-night.
-  mkVscodeTokyoNightExtEntry =
-    {
-      homeDirectory,
-      extVersion,
-    }:
-    {
-      identifier = {
-        id = "enkia.tokyo-night";
-        uuid = "1cac7443-911e-48b9-8341-49f3880c288a";
-      };
-      version = extVersion;
-      location = {
-        "$mid" = 1;
-        path = "${homeDirectory}/.vscode/extensions/enkia.tokyo-night";
-        scheme = "file";
-      };
-      relativeLocation = "enkia.tokyo-night";
-      metadata = {
-        id = "1cac7443-911e-48b9-8341-49f3880c288a";
-        publisherDisplayName = "enkia";
-        publisherId = "745c7670-02e7-4a27-b662-e1b5719f2ba7";
-        isApplicationScoped = true;
-        isPreReleaseVersion = false;
-      };
-    };
-
   cursorTheme = {
     name = "WhiteSur-cursors";
     size = 24;
   };
 
-  gtkStormThemeName = "WhiteSur-Dark";
-  numixSquareThemeName = "WhiteSur-dark";
+  gtkThemeName = "WhiteSur-Dark";
+  iconThemeName = "WhiteSur-dark";
 
   # Noctalia custom palette (version 2) from the WhiteSur colors above.
   # https://docs.noctalia.dev/noctalia/theming/palette/
-  mkNoctaliaStormPalette =
+  mkNoctaliaPalette =
     p:
     {
       version = 2;
