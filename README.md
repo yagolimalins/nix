@@ -1,6 +1,6 @@
 # ❄ NixOS Multi-Host Configuration
 
-Personal [NixOS](https://nixos.org) flake with [Home Manager](https://github.com/nix-community/home-manager) on [Snowfall Lib](https://snowfall.org). NixOS 26.11, Umbriel + Noctalia, Tokyo Night Storm app theme. Namespace: `mine`.
+Personal [NixOS](https://nixos.org) flake with [Home Manager](https://github.com/nix-community/home-manager) on [Snowfall Lib](https://snowfall.org). NixOS 26.11, Umbriel + Noctalia, WhiteSur dark app theme. Namespace: `mine`.
 
 One rebuild applies system and user config together — no separate `home-manager switch`.
 
@@ -85,7 +85,7 @@ lib/                               lib.mine.* helpers (collision-checked merge)
   modules.nix                      enable-modules + modulesFromToggles
   packages.nix                     package group names + gating
   apps.nix                         Thunar / Yazi folder-open commands
-  theme.nix                        Tokyo Night Storm palette + hex converters
+  theme.nix                        WhiteSur dark palette + hex converters
   host.nix                         dual-monitor Umbriel outputs
   audio.nix                        USB audio switch script
   caches.nix                       Noctalia/Umbriel substituters + keys

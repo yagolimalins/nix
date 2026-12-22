@@ -11,6 +11,8 @@
 
 let
   on = lib.${namespace}.packageGroupOn config.${namespace}.packages "cli";
+  themeCfg = config.${namespace}.theme;
+  p = lib.${namespace}.palette;
 in
 {
   config = lib.mkIf on {
@@ -22,7 +24,7 @@ in
       settings = {
         default_shell = "zsh";
         default_layout = "compact";
-        theme = "tokyo-night-storm";
+        theme = if themeCfg.enable then "whitesur" else "default";
         copy_command = lib.getExe' pkgs.wl-clipboard "wl-copy";
         copy_clipboard = "system";
         default_mode = "locked";
@@ -42,6 +44,23 @@ in
       # default_mode is locked: only Ctrl+g plus whatever we bind here.
       # Plugins must SwitchToMode "Locked" or keys NoOp (zellij#3756).
       extraConfig = ''
+        ${lib.optionalString themeCfg.enable ''
+          themes {
+              whitesur {
+                  fg "${p.text}"
+                  bg "${p.bg}"
+                  black "${p.bg}"
+                  red "${p.urgent}"
+                  green "${p.ok}"
+                  yellow "${p.warning}"
+                  blue "${p.accent}"
+                  magenta "${p.purple}"
+                  cyan "${p.cyan}"
+                  white "${p.text}"
+                  orange "${p.warning}"
+              }
+          }
+        ''}
         keybinds {
             locked {
                 bind "Ctrl r" { SwitchToMode "Resize"; }

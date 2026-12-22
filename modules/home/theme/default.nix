@@ -1,5 +1,5 @@
 #
-# theme — Tokyo Night Storm (orchestrator)
+# theme — WhiteSur dark (orchestrator)
 #
 # Submodules: gtk (desktop shell), editors, vscode-profiles, monitoring, viewers, browsers.
 # Shared palette and helpers live in lib/default.nix.
@@ -21,5 +21,5 @@
   ];
 
   options.${namespace}.theme.enable =
-    lib.mkEnableOption "Tokyo Night Storm (GTK/Qt + native app themes)";
+    lib.mkEnableOption "WhiteSur dark (GTK/Qt + native app themes)";
 }

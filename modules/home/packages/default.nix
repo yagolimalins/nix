@@ -2,7 +2,7 @@
 # explicitly in homes/common.nix (must list every name in lib.mine.packageGroupNames).
 #
 # Group names and descriptions: lib.mine.packageGroups (lib/packages.nix).
-# Custom flake derivations (numix-square-storm, …): top-level packages/.
+# Custom flake derivations (spotify, …): top-level packages/.
 {
   config,
   lib,

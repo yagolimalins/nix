@@ -1,21 +1,22 @@
-# Tokyo Night Storm theme helpers (used by modules/home/theme/).
+# WhiteSur dark theme helpers (used by modules/home/theme/).
 { lib, ... }:
 
 let
-  # Tokyo Night Storm — accent = selection/active; semantic colors for status only.
+  # WhiteSur dark — accent = selection/active; semantic colors for status only.
+  # Colors from WhiteSur-gtk-theme 2026-08-08 src/sass/_colors.scss and _colors-palette.scss.
   palette = {
-    bg = "#24283b";
-    surface = "#1f2335";
-    border = "#414868";
-    text = "#c0caf5";
-    muted = "#565f89";
-    accent = "#7aa2f7";
-    cyan = "#7dcfff";
-    onAccent = "#1f2335";
-    urgent = "#f7768e";
-    warning = "#e0af68";
-    ok = "#9ece6a";
-    purple = "#bb9af7"; # terminal ANSI magenta only
+    bg = "#242424";
+    surface = "#333333";
+    border = "#3e3e3e";
+    text = "#dadada";
+    muted = "#999999";
+    accent = "#0860f2";
+    cyan = "#3484e2";
+    onAccent = "#ffffff";
+    urgent = "#ed5f5d";
+    warning = "#e9873a";
+    ok = "#79b757";
+    purple = "#9a57a3"; # terminal ANSI magenta only
   };
 
   # #rrggbb → rrggbb (console, etc.)
@@ -34,8 +35,8 @@ in
     "rgb(${dec (builtins.substring 0 2 h)}, ${dec (builtins.substring 2 2 h)}, ${dec (builtins.substring 4 2 h)})";
 
   vscodeTokyoNightSettings = {
-    "workbench.colorTheme" = "Tokyo Night Storm";
-    "workbench.preferredDarkColorTheme" = "Tokyo Night Storm";
+    "workbench.colorTheme" = "Default Dark Modern";
+    "workbench.preferredDarkColorTheme" = "Default Dark Modern";
     "window.autoDetectColorScheme" = false;
     "editor.fontSize" = 16;
     "editor.fontFamily" = "JetBrainsMono Nerd Font Mono";
@@ -43,6 +44,31 @@ in
     "terminal.integrated.fontSize" = 16;
     "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font Mono";
     "terminal.integrated.fontLigatures.enabled" = true;
+    "workbench.colorCustomizations" = {
+      "editor.background" = palette.bg;
+      "editor.foreground" = palette.text;
+      "editor.selectionBackground" = palette.accent;
+      "editor.lineHighlightBackground" = palette.surface;
+      "editorCursor.foreground" = palette.accent;
+      "editorLineNumber.foreground" = palette.muted;
+      "editorLineNumber.activeForeground" = palette.text;
+      "sideBar.background" = palette.surface;
+      "sideBar.foreground" = palette.text;
+      "activityBar.background" = palette.bg;
+      "activityBar.foreground" = palette.text;
+      "statusBar.background" = palette.surface;
+      "statusBar.foreground" = palette.text;
+      "titleBar.activeBackground" = palette.bg;
+      "titleBar.activeForeground" = palette.text;
+      "panel.background" = palette.bg;
+      "tab.activeBackground" = palette.bg;
+      "tab.inactiveBackground" = palette.surface;
+      "list.activeSelectionBackground" = palette.accent;
+      "list.activeSelectionForeground" = palette.onAccent;
+      "focusBorder" = palette.accent;
+      "terminal.background" = palette.bg;
+      "terminal.foreground" = palette.text;
+    };
   };
 
   # HM fastfetch replaces the whole config — modules must be explicit.
@@ -79,7 +105,7 @@ in
   ];
 
   mkBtopStormTheme = p: ''
-    # Theme: mine-storm (Tokyo Night Storm palette)
+    # Theme: mine-storm (WhiteSur dark palette)
     theme[main_bg]="${p.bg}"
     theme[main_fg]="${p.text}"
     theme[title]="${p.text}"
@@ -147,14 +173,14 @@ in
     };
 
   cursorTheme = {
-    name = "Bibata-Modern-Ice";
+    name = "WhiteSur-cursors";
     size = 24;
   };
 
-  gtkStormThemeName = "Tokyonight-Dark-Storm";
-  numixSquareThemeName = "Numix-Square";
+  gtkStormThemeName = "WhiteSur-Dark";
+  numixSquareThemeName = "WhiteSur-dark";
 
-  # Noctalia custom palette (version 2) from the Storm colors above.
+  # Noctalia custom palette (version 2) from the WhiteSur colors above.
   # https://docs.noctalia.dev/noctalia/theming/palette/
   mkNoctaliaStormPalette =
     p:

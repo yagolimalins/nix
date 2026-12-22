@@ -17,8 +17,11 @@ let
   themeName = lib.${namespace}.gtkStormThemeName;
   iconName = lib.${namespace}.numixSquareThemeName;
   cursor = lib.${namespace}.cursorTheme;
-  gtkTheme = pkgs.tokyonight-gtk-theme.override { tweakVariants = [ "storm" ]; };
-  iconTheme = pkgs.${namespace}.numix-square-storm;
+  gtkTheme = pkgs.whitesur-gtk-theme.override {
+    colorVariants = [ "dark" ];
+    opacityVariants = [ "normal" ];
+  };
+  iconTheme = pkgs.whitesur-icon-theme;
 
   # pkexec clears the user GTK env — GParted would fall back to Adwaita light.
   gpartedThemed =

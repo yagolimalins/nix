@@ -1,5 +1,5 @@
 #
-# kitty — Terminal (Tokyo Night Storm palette)
+# kitty — Terminal (WhiteSur dark palette)
 #
 {
   config,
@@ -14,7 +14,7 @@ let
 in
 {
   options.${namespace}.kitty.enable =
-    lib.mkEnableOption "Kitty terminal (FiraCode Nerd Font, Tokyo Night Storm)";
+    lib.mkEnableOption "Kitty terminal (FiraCode Nerd Font, WhiteSur dark)";
 
   config = lib.mkIf cfg.enable {
     programs.kitty = {

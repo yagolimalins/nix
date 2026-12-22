@@ -1,4 +1,5 @@
-# Chromium — dark UI; toolbar follows GTK Storm (package group: browsers).
+# Chromium dark UI (package group: browsers).
+# LibreWolf and Zen follow the GTK WhiteSur dark theme via system prefs.
 {
   config,
   lib,

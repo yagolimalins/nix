@@ -1,4 +1,4 @@
-# Zathura — Storm UI chrome only; document colors stay original (package group: viewers).
+# Zathura — WhiteSur UI chrome only; document colors stay original (package group: viewers).
 {
   config,
   lib,

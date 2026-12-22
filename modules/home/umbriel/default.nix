@@ -76,7 +76,7 @@ in
           blur.radius = 3;
         };
 
-        # Tokyo Night Storm borders / chrome (same palette as mine.theme).
+        # WhiteSur dark borders / chrome (same palette as mine.theme).
         colors = {
           background = withAlpha palette.bg "ff";
           text_primary = withAlpha palette.text "ff";

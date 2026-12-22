@@ -9,6 +9,7 @@
 let
   cfg = config.${namespace}.noctalia;
   palette = lib.${namespace}.palette;
+  wallpaper = config.${namespace}.user.wallpaper;
 in
 {
   config = lib.mkIf cfg.enable {
@@ -61,6 +62,7 @@ in
         enabled = true;
         fill_mode = "crop";
         fill_color = palette.bg;
+        default.path = wallpaper;
       };
 
       notification = {

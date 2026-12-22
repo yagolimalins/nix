@@ -58,7 +58,7 @@ in
       # Ctrl+Tab in visual sidebar order (not MRU).
       "browser.ctrlTab.sortByRecentlyUsed" = false;
 
-      # Tokyo Night Storm + Inter (mirror LibreWolf).
+      # WhiteSur dark + Inter (mirror LibreWolf).
       "ui.systemUsesDarkTheme" = 1;
       "browser.theme.content.theme" = 0;
       "browser.theme.toolbar-theme" = 0;

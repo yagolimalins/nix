@@ -31,7 +31,7 @@ in
       # Autostart from Umbriel general.autostart — not a systemd user unit.
       systemd.enable = false;
 
-      # Same Storm colors as mine.theme / Umbriel chrome.
+      # Same WhiteSur colors as mine.theme / Umbriel chrome.
       customPalettes.mine-storm = lib.${namespace}.mkNoctaliaStormPalette palette;
     };
   };

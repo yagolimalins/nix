@@ -1,5 +1,5 @@
 #
-# librewolf — Home Manager profile (follows GTK Tokyo Night Storm)
+# librewolf — Home Manager profile (follows GTK WhiteSur dark)
 #
 {
   config,

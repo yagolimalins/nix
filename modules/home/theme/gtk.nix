@@ -1,4 +1,4 @@
-# GTK/Qt, cursor, and selection CSS — Tokyo Night Storm desktop shell.
+# GTK/Qt and cursor — WhiteSur dark desktop shell.
 {
   config,
   lib,
@@ -9,45 +9,17 @@
 
 let
   cfg = config.${namespace}.theme;
-  palette = lib.${namespace}.palette;
   cursor = lib.${namespace}.cursorTheme;
 
-  gtkTheme = pkgs.tokyonight-gtk-theme.override {
-    tweakVariants = [ "storm" ];
+  gtkTheme = pkgs.whitesur-gtk-theme.override {
+    colorVariants = [ "dark" ];
+    opacityVariants = [ "normal" ];
   };
 
   gtkThemeConfig = {
     name = lib.${namespace}.gtkStormThemeName;
     package = gtkTheme;
   };
-
-  # Storm GTK uses cyan for selection; force accent to match Kitty/palette.
-  gtkSelectionCss = ''
-    @define-color theme_selected_bg_color ${palette.accent};
-    @define-color theme_selected_fg_color ${palette.onAccent};
-    @define-color accent_bg_color ${palette.accent};
-    @define-color accent_color ${palette.accent};
-
-    .view:selected,
-    .view:selected:focus,
-    iconview:selected,
-    iconview:selected:focus,
-    treeview:selected,
-    treeview:selected:focus,
-    row:selected,
-    row:selected:focus {
-      background-color: ${palette.accent};
-      color: ${palette.onAccent};
-    }
-
-    .thunar .sidebar treeview:selected,
-    .thunar .sidebar treeview:selected:focus,
-    .thunar .sidebar row:selected,
-    .thunar .sidebar row:selected:focus {
-      background-color: ${palette.accent};
-      color: ${palette.onAccent};
-    }
-  '';
 in
 {
   config = lib.mkIf cfg.enable {
@@ -56,7 +28,7 @@ in
       gtk.enable = true;
       x11.enable = true;
       name = cursor.name;
-      package = pkgs.bibata-cursors;
+      package = pkgs.whitesur-cursors;
       size = cursor.size;
     };
 
@@ -79,18 +51,14 @@ in
       theme = gtkThemeConfig;
       iconTheme = {
         name = lib.${namespace}.numixSquareThemeName;
-        package = pkgs.${namespace}.numix-square-storm;
+        package = pkgs.whitesur-icon-theme;
       };
       cursorTheme = {
         name = cursor.name;
-        package = pkgs.bibata-cursors;
+        package = pkgs.whitesur-cursors;
         size = cursor.size;
       };
-      gtk3.extraCss = gtkSelectionCss;
-      gtk4 = {
-        theme = gtkThemeConfig;
-        extraCss = gtkSelectionCss;
-      };
+      gtk4.theme = gtkThemeConfig;
     };
 
     dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";

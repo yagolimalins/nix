@@ -31,7 +31,7 @@ in
       HandlePowerKey = "suspend";
     };
 
-    # VT palette still Storm for TTY recovery.
+    # VT palette still WhiteSur dark for TTY recovery.
     console.colors = map strip [
       palette.bg
       palette.urgent
@@ -91,7 +91,7 @@ in
         cursor = {
           theme = cursor.name;
           size = cursor.size;
-          path = pkgs.bibata-cursors;
+          path = pkgs.whitesur-cursors;
         };
         keyboard.layout = "br";
       };

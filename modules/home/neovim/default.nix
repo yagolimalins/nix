@@ -14,7 +14,7 @@ let
 in
 {
   options.${namespace}.neovim.enable =
-    lib.mkEnableOption "Neovim (ABNT2 keymap; Tokyo Night Storm via mine.theme)";
+    lib.mkEnableOption "Neovim (ABNT2 keymap; WhiteSur dark via mine.theme)";
 
   config = lib.mkIf (cfg.enable && on "editors") {
     programs.neovim = {

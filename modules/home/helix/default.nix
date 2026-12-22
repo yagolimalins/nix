@@ -1,5 +1,5 @@
 #
-# helix — Tokyo Night Storm + ABNT2 navigation (JKLÇ)
+# helix — WhiteSur dark + ABNT2 navigation (JKLÇ)
 #
 # Submodules: languages (LSP/DAP), keybinds (ABNT2), settings (editor/theme).
 #
@@ -13,5 +13,5 @@
   ];
 
   options.${namespace}.helix.enable =
-    lib.mkEnableOption "Helix (ABNT2 keymap + Tokyo Night Storm when mine.theme is on)";
+    lib.mkEnableOption "Helix (ABNT2 keymap + WhiteSur dark when mine.theme is on)";
 }
