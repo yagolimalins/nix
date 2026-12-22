@@ -37,7 +37,7 @@ in
       palette.urgent
       palette.ok
       palette.warning
-      palette.accent
+      palette.blue
       palette.purple
       palette.cyan
       palette.text
@@ -45,7 +45,7 @@ in
       palette.urgent
       palette.ok
       palette.warning
-      palette.accent
+      palette.blue
       palette.purple
       palette.cyan
       palette.text

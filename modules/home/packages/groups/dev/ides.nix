@@ -213,7 +213,7 @@ in
                 "terminal.ansi.red" = ff p.urgent;
                 "terminal.ansi.green" = ff p.ok;
                 "terminal.ansi.yellow" = ff p.warning;
-                "terminal.ansi.blue" = ff p.accent;
+                "terminal.ansi.blue" = ff p.blue;
                 "terminal.ansi.magenta" = ff p.purple;
                 "terminal.ansi.cyan" = ff p.cyan;
                 "terminal.ansi.white" = ff p.text;

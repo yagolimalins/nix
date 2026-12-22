@@ -11,6 +11,8 @@ let
     text = "#dadada";
     muted = "#999999";
     accent = "#0860f2";
+    # WhiteSur $theme_color_blue — lighter ANSI/terminal blue than the GTK accent.
+    blue = "#2e7cf7";
     cyan = "#3484e2";
     onAccent = "#ffffff";
     urgent = "#ed5f5d";
@@ -208,14 +210,14 @@ in
           foreground = p.text;
           cursor = p.text;
           cursor_text = p.bg;
-          selection_bg = p.accent;
+          selection_bg = p.blue;
           selection_fg = p.onAccent;
           normal = {
             black = p.bg;
             red = p.urgent;
             green = p.ok;
             yellow = p.warning;
-            blue = p.accent;
+            blue = p.blue;
             magenta = p.purple;
             cyan = p.cyan;
             white = p.text;
@@ -225,7 +227,7 @@ in
             red = p.urgent;
             green = p.ok;
             yellow = p.warning;
-            blue = p.accent;
+            blue = p.blue;
             magenta = p.purple;
             cyan = p.cyan;
             white = p.text;

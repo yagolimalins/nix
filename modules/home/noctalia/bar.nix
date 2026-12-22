@@ -12,22 +12,19 @@ in
 {
   config = lib.mkIf cfg.enable {
     programs.noctalia.settings = {
-      # Full-width bar: workspaces + media on the left; system cluster on the right.
+      # Full-width compact bar: workspaces + media on the left; loose icons on the right.
       bar.default = {
         margin_ends = 0;
         margin_edge = 0;
         reserve_space = true;
-        thickness = 32;
-        padding = 12;
-        widget_spacing = 8;
+        thickness = 24;
+        padding = 8;
+        widget_spacing = 12;
         radius = 0;
-        capsule = true;
-        capsule_fill = "surface_container";
-        capsule_opacity = 0.9;
-        capsule_padding = 8;
+        capsule = false;
+        # Workspace pills still use this radius.
         capsule_radius = 8.0;
-        # Left: workspaces → now-playing; center clock; right system cluster.
-        # Brightness cluster: volume → brightness → nightlight → caffeine.
+        # Left: workspaces → now-playing; center clock; right system icons.
         start = [
           "workspaces"
           "media"
@@ -35,41 +32,20 @@ in
         center = [ "clock" ];
         end = [
           "tray"
-          "group:net"
-          "group:audio"
-          "group:metrics"
+          "network"
+          "bluetooth"
+          "volume"
+          "brightness"
+          "nightlight"
+          "caffeine"
+          "sysmon"
+          "battery"
           "notifications"
           "session"
-        ];
-        capsule_group = [
-          {
-            id = "net";
-            members = [
-              "network"
-              "bluetooth"
-            ];
-          }
-          {
-            id = "audio";
-            members = [
-              "volume"
-              "brightness"
-              "nightlight"
-              "caffeine"
-            ];
-          }
-          {
-            id = "metrics";
-            members = [
-              "sysmon"
-              "battery"
-            ];
-          }
         ];
       };
 
       widget = {
-        # Pills without outer capsule — contrast with the right-side clusters.
         # Dynamic inventory: hide empties; labels only when occupied/active.
         workspaces = {
           capsule = false;
@@ -82,7 +58,7 @@ in
           active_pill_size = 1.0;
           inactive_pill_size = 1.0;
           focused_color = "primary";
-          occupied_color = "secondary";
+          occupied_color = "on_surface_variant";
           empty_color = "outline_variant";
           change_color_on_hover = true;
         };

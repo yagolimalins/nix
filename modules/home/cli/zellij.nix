@@ -53,7 +53,7 @@ in
                   red "${p.urgent}"
                   green "${p.ok}"
                   yellow "${p.warning}"
-                  blue "${p.accent}"
+                  blue "${p.blue}"
                   magenta "${p.purple}"
                   cyan "${p.cyan}"
                   white "${p.text}"

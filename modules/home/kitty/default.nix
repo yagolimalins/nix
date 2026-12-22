@@ -27,10 +27,10 @@ in
         foreground = palette.text;
         background = palette.bg;
         selection_foreground = palette.onAccent;
-        selection_background = palette.accent;
-        cursor = palette.accent;
+        selection_background = palette.blue;
+        cursor = palette.blue;
         cursor_text_color = palette.onAccent;
-        url_color = palette.accent;
+        url_color = palette.blue;
 
         color0 = palette.border;
         color8 = palette.muted;
@@ -40,8 +40,8 @@ in
         color10 = palette.ok;
         color3 = palette.warning;
         color11 = palette.warning;
-        color4 = palette.accent;
-        color12 = palette.accent;
+        color4 = palette.blue;
+        color12 = palette.blue;
         color5 = palette.purple;
         color13 = palette.purple;
         color6 = palette.cyan;
@@ -66,7 +66,7 @@ in
         tab_bar_background = palette.bg;
         tab_bar_margin_height = "0 0";
         active_tab_foreground = palette.onAccent;
-        active_tab_background = palette.accent;
+        active_tab_background = palette.blue;
         active_tab_font_style = "bold";
         inactive_tab_foreground = palette.muted;
         inactive_tab_background = palette.surface;

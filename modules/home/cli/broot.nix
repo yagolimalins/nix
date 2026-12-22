@@ -21,7 +21,7 @@ let
     tree = "${rgb palette.muted} none";
     parent = "${rgb palette.muted} none";
     file = "${rgb palette.text} none";
-    directory = "${rgb palette.accent} none bold";
+    directory = "${rgb palette.blue} none bold";
     exe = "${rgb palette.ok} none";
     link = "${rgb palette.purple} none";
     selected_line = "none ${rgb palette.border}";
@@ -33,12 +33,12 @@ let
     status_normal = "${rgb palette.muted} ${rgb palette.surface}";
     status_error = "${rgb palette.text} ${rgb palette.urgent}";
     status_italic = "${rgb palette.cyan} ${rgb palette.surface}";
-    status_bold = "${rgb palette.accent} ${rgb palette.surface} bold";
+    status_bold = "${rgb palette.blue} ${rgb palette.surface} bold";
     git_status_modified = "${rgb palette.warning} none";
     git_status_new = "${rgb palette.ok} none bold";
     git_status_conflicted = "${rgb palette.urgent} none";
-    mode_command_mark = "${rgb palette.onAccent} ${rgb palette.accent} bold";
-    scrollbar_thumb = "${rgb palette.accent} none";
+    mode_command_mark = "${rgb palette.onAccent} ${rgb palette.blue} bold";
+    scrollbar_thumb = "${rgb palette.blue} none";
     scrollbar_track = "${rgb palette.border} none";
   };
 in

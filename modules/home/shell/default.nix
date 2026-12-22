@@ -29,10 +29,10 @@ in
         enable = true;
         styles = {
           default = "fg=${palette.text}";
-          command = "fg=${palette.accent},bold";
+          command = "fg=${palette.blue},bold";
           alias = "fg=${palette.cyan}";
-          builtin = "fg=${palette.accent}";
-          function = "fg=${palette.accent}";
+          builtin = "fg=${palette.blue}";
+          function = "fg=${palette.blue}";
           path = "fg=${palette.text},underline";
           globbing = "fg=${palette.warning},bold";
           comment = "fg=${palette.muted}";
@@ -77,13 +77,13 @@ in
         scan_timeout = 100;
 
         directory = {
-          style = "bold ${palette.accent}";
+          style = "bold ${palette.blue}";
         };
         git_branch = {
           style = "bold ${palette.text}";
         };
         git_status = {
-          style = "bold ${palette.accent}";
+          style = "bold ${palette.blue}";
         };
         cmd_duration = {
           style = palette.muted;
@@ -100,7 +100,7 @@ in
         };
 
         character = {
-          success_symbol = "[❯](bold ${palette.accent})";
+          success_symbol = "[❯](bold ${palette.blue})";
           error_symbol = "[❯](bold ${palette.urgent})";
         };
       };

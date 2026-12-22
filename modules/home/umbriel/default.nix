@@ -73,6 +73,8 @@ in
         output = hostCfg.outputs;
 
         appearance = {
+          # Default inner border is 2 logical px; 1 keeps the focus ring thinner.
+          border_width = 1;
           blur.radius = 3;
         };
 
