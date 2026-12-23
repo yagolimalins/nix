@@ -20,8 +20,11 @@ let
   gtkTheme = pkgs.whitesur-gtk-theme.override {
     colorVariants = [ "dark" ];
     opacityVariants = [ "normal" ];
+    themeVariants = [ "grey" ];
   };
-  iconTheme = pkgs.whitesur-icon-theme;
+  iconTheme = pkgs.whitesur-icon-theme.override {
+    themeVariants = [ "grey" ];
+  };
 
   # pkexec clears the user GTK env — GParted would fall back to Adwaita light.
   gpartedThemed =

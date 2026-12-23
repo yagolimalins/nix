@@ -84,7 +84,7 @@ in
           text_primary = withAlpha palette.text "ff";
           text_muted = withAlpha palette.muted "ff";
           accent_primary = withAlpha palette.accent "ff";
-          accent_secondary = withAlpha palette.cyan "ff";
+          accent_secondary = withAlpha palette.accent "ff";
           warning = withAlpha palette.warning "ff";
           error = withAlpha palette.urgent "ff";
           backdrop = withAlpha palette.bg "ff";

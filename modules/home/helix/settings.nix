@@ -40,11 +40,11 @@ in
           "ui.text" = p.text;
           "ui.cursor" = {
             fg = p.bg;
-            bg = p.accent;
+            bg = p.readGrey;
           };
           "ui.selection" = {
-            fg = p.onAccent;
-            bg = p.accent;
+            fg = p.text;
+            bg = p.selectionSolid;
           };
           "ui.linenr" = p.muted;
           "ui.linenr.selected" = p.text;
@@ -75,29 +75,29 @@ in
           "ui.window" = p.border;
           "ui.virtual.whitespace" = p.border;
           comment = {
-            fg = p.muted;
+            fg = p.comment;
             modifiers = [ "italic" ];
           };
-          keyword = p.purple;
-          "keyword.control" = p.purple;
-          function = p.cyan;
-          "function.macro" = p.cyan;
+          keyword = p.readMagenta;
+          "keyword.control" = p.readMagenta;
+          function = p.readBlue;
+          "function.macro" = p.readBlue;
           string = p.ok;
-          constant = p.warning;
-          "constant.numeric" = p.warning;
+          constant = p.yellow;
+          "constant.numeric" = p.yellow;
           type = p.warning;
           variable = p.text;
-          "variable.builtin" = p.cyan;
+          "variable.builtin" = p.readBlue;
           operator = p.text;
-          attribute = p.cyan;
-          namespace = p.cyan;
-          label = p.accent;
+          attribute = p.readCyan;
+          namespace = p.readBlue;
+          label = p.readBlue;
           "diff.plus" = p.ok;
           "diff.delta" = p.warning;
-          "diff.minus" = p.urgent;
+          "diff.minus" = p.readRed;
           "diagnostic.error" = {
             underline = {
-              color = p.urgent;
+              color = p.readRed;
               style = "curl";
             };
           };
@@ -108,8 +108,8 @@ in
             };
           };
           warning = p.warning;
-          error = p.urgent;
-          info = p.cyan;
+          error = p.readRed;
+          info = p.readCyan;
           hint = p.muted;
         };
       })

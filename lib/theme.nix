@@ -2,7 +2,7 @@
 { lib, ... }:
 
 let
-  # WhiteSur dark — accent = selection/active; semantic colors for status only.
+  # WhiteSur dark, grey accent — accent = selection/active; semantic colors for status only.
   # Colors from WhiteSur-gtk-theme 2026-08-08 src/sass/_colors.scss and _colors-palette.scss.
   palette = {
     bg = "#242424";
@@ -10,15 +10,31 @@ let
     border = "#3e3e3e";
     text = "#dadada";
     muted = "#999999";
-    accent = "#0860f2";
-    # WhiteSur $theme_color_blue — lighter ANSI/terminal blue than the GTK accent.
+    accent = "#8c8c8c"; # WhiteSur $theme_color_grey
+    # WhiteSur $theme_color_blue — desktop secondary; editors and terminals use readBlue.
     blue = "#2e7cf7";
-    cyan = "#3484e2";
-    onAccent = "#ffffff";
+    cyan = "#3484e2"; # WhiteSur $link_color
+    onAccent = "#242424"; # dark text on grey; white on #8c8c8c is 3.36:1
     urgent = "#ed5f5d";
     warning = "#e9873a";
     ok = "#79b757";
-    purple = "#9a57a3"; # terminal ANSI magenta only
+    purple = "#9a57a3"; # desktop magenta; terminals use readMagenta
+    yellow = "#f3ba4b"; # WhiteSur $theme_color_yellow — editor constants
+    comment = "#afafaf"; # WhiteSur dark $alt_fg_color
+    # Reading colors for editors and terminals. GTK/Noctalia keep accent/blue/cyan/purple/urgent.
+    readGrey = "#b0b0b0"; # lifted grey for cursor, prompt, folders, and tabs
+    readRed = "#f28b82"; # lifted WhiteSur red for ANSI red, errors, and diffs
+    readRedBright = "#ff8a84";
+    readGreenBright = "#86c47a";
+    readBlue = "#7aadee";
+    readBlueBright = "#8ab4f8";
+    readMagenta = "#d08ad6"; # editor keywords
+    readMagentaBright = "#dcb0e0";
+    readCyan = "#6ec4d0";
+    readCyanBright = "#8ad4dc";
+    selection = "#8c8c8c59"; # WhiteSur grey at ~35%; VS Code and Zed accept alpha
+    # Helix, Neovim, and Kitty reject or mishandle alpha hex — #8c8c8c59 over bg #242424.
+    selectionSolid = "#484848";
   };
 
   # #rrggbb → rrggbb (console, etc.)
@@ -46,12 +62,42 @@ in
     "terminal.integrated.fontSize" = 16;
     "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font Mono";
     "terminal.integrated.fontLigatures.enabled" = true;
+    "editor.tokenColorCustomizations" = {
+      comments = {
+        foreground = palette.comment;
+        fontStyle = "italic";
+      };
+      keywords = palette.readMagenta;
+      functions = palette.readBlue;
+      strings = palette.ok;
+      numbers = palette.yellow;
+      types = palette.warning;
+      variables = palette.text;
+      textMateRules = [
+        {
+          scope = [
+            "constant"
+            "constant.numeric"
+            "constant.language"
+            "constant.character"
+          ];
+          settings.foreground = palette.yellow;
+        }
+        {
+          scope = [
+            "entity.other.attribute-name"
+            "meta.attribute"
+          ];
+          settings.foreground = palette.readCyan;
+        }
+      ];
+    };
     "workbench.colorCustomizations" = {
       "editor.background" = palette.bg;
       "editor.foreground" = palette.text;
-      "editor.selectionBackground" = palette.accent;
+      "editor.selectionBackground" = palette.selection;
       "editor.lineHighlightBackground" = palette.surface;
-      "editorCursor.foreground" = palette.accent;
+      "editorCursor.foreground" = palette.readGrey;
       "editorLineNumber.foreground" = palette.muted;
       "editorLineNumber.activeForeground" = palette.text;
       "sideBar.background" = palette.surface;
@@ -70,6 +116,25 @@ in
       "focusBorder" = palette.accent;
       "terminal.background" = palette.bg;
       "terminal.foreground" = palette.text;
+      "terminalCursor.foreground" = palette.readGrey;
+      "terminal.selectionBackground" = palette.selectionSolid;
+      "terminal.selectionForeground" = palette.text;
+      "terminal.ansiBlack" = palette.bg;
+      "terminal.ansiRed" = palette.readRed;
+      "terminal.ansiGreen" = palette.ok;
+      "terminal.ansiYellow" = palette.warning;
+      "terminal.ansiBlue" = palette.readBlue;
+      "terminal.ansiMagenta" = palette.readMagenta;
+      "terminal.ansiCyan" = palette.readCyan;
+      "terminal.ansiWhite" = palette.text;
+      "terminal.ansiBrightBlack" = palette.muted;
+      "terminal.ansiBrightRed" = palette.readRedBright;
+      "terminal.ansiBrightGreen" = palette.readGreenBright;
+      "terminal.ansiBrightYellow" = palette.yellow;
+      "terminal.ansiBrightBlue" = palette.readBlueBright;
+      "terminal.ansiBrightMagenta" = palette.readMagentaBright;
+      "terminal.ansiBrightCyan" = palette.readCyanBright;
+      "terminal.ansiBrightWhite" = palette.text;
     };
   };
 
@@ -152,8 +217,8 @@ in
     size = 24;
   };
 
-  gtkThemeName = "WhiteSur-Dark";
-  iconThemeName = "WhiteSur-dark";
+  gtkThemeName = "WhiteSur-Dark-grey";
+  iconThemeName = "WhiteSur-grey-dark";
 
   # Noctalia custom palette (version 2) from the WhiteSur colors above.
   # https://docs.noctalia.dev/noctalia/theming/palette/
@@ -164,45 +229,45 @@ in
       dark = {
         primary = p.accent;
         on_primary = p.onAccent;
-        secondary = p.cyan;
+        secondary = p.accent;
         on_secondary = p.onAccent;
         tertiary = p.purple;
-        on_tertiary = p.onAccent;
+        on_tertiary = "#ffffff";
         error = p.urgent;
-        on_error = p.onAccent;
+        on_error = "#ffffff";
         surface = p.bg;
         on_surface = p.text;
         surface_container = p.surface;
         on_surface_variant = p.muted;
         outline_variant = p.border;
         shadow = p.surface;
-        hover = p.border;
-        on_hover = p.text;
+        hover = p.accent;
+        on_hover = p.onAccent;
         terminal = {
           background = p.bg;
           foreground = p.text;
           cursor = p.text;
           cursor_text = p.bg;
-          selection_bg = p.blue;
-          selection_fg = p.onAccent;
+          selection_bg = p.selectionSolid;
+          selection_fg = p.text;
           normal = {
             black = p.bg;
-            red = p.urgent;
+            red = p.readRed;
             green = p.ok;
             yellow = p.warning;
-            blue = p.blue;
-            magenta = p.purple;
-            cyan = p.cyan;
+            blue = p.readBlue;
+            magenta = p.readMagenta;
+            cyan = p.readCyan;
             white = p.text;
           };
           bright = {
             black = p.muted;
-            red = p.urgent;
-            green = p.ok;
-            yellow = p.warning;
-            blue = p.blue;
-            magenta = p.purple;
-            cyan = p.cyan;
+            red = p.readRedBright;
+            green = p.readGreenBright;
+            yellow = p.yellow;
+            blue = p.readBlueBright;
+            magenta = p.readMagentaBright;
+            cyan = p.readCyanBright;
             white = p.text;
           };
         };

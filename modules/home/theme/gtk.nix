@@ -14,6 +14,7 @@ let
   gtkTheme = pkgs.whitesur-gtk-theme.override {
     colorVariants = [ "dark" ];
     opacityVariants = [ "normal" ];
+    themeVariants = [ "grey" ];
   };
 
   gtkThemeConfig = {
@@ -51,7 +52,9 @@ in
       theme = gtkThemeConfig;
       iconTheme = {
         name = lib.${namespace}.iconThemeName;
-        package = pkgs.whitesur-icon-theme;
+        package = pkgs.whitesur-icon-theme.override {
+          themeVariants = [ "grey" ];
+        };
       };
       cursorTheme = {
         name = cursor.name;

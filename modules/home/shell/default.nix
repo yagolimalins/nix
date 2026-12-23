@@ -29,15 +29,15 @@ in
         enable = true;
         styles = {
           default = "fg=${palette.text}";
-          command = "fg=${palette.blue},bold";
-          alias = "fg=${palette.cyan}";
-          builtin = "fg=${palette.blue}";
-          function = "fg=${palette.blue}";
+          command = "fg=${palette.readGrey},bold";
+          alias = "fg=${palette.readCyan}";
+          builtin = "fg=${palette.readGrey}";
+          function = "fg=${palette.readGrey}";
           path = "fg=${palette.text},underline";
           globbing = "fg=${palette.warning},bold";
           comment = "fg=${palette.muted}";
-          unknown-token = "fg=${palette.urgent}";
-          redirection = "fg=${palette.cyan}";
+          unknown-token = "fg=${palette.readRed}";
+          redirection = "fg=${palette.readCyan}";
         };
       };
 
@@ -77,20 +77,20 @@ in
         scan_timeout = 100;
 
         directory = {
-          style = "bold ${palette.blue}";
+          style = "bold ${palette.readGrey}";
         };
         git_branch = {
           style = "bold ${palette.text}";
         };
         git_status = {
-          style = "bold ${palette.blue}";
+          style = "bold ${palette.readGrey}";
         };
         cmd_duration = {
           style = palette.muted;
         };
         username = {
           style_user = "bold ${palette.text}";
-          style_root = "bold ${palette.urgent}";
+          style_root = "bold ${palette.readRed}";
         };
         hostname = {
           style = "bold ${palette.muted}";
@@ -100,8 +100,8 @@ in
         };
 
         character = {
-          success_symbol = "[❯](bold ${palette.blue})";
-          error_symbol = "[❯](bold ${palette.urgent})";
+          success_symbol = "[❯](bold ${palette.readGrey})";
+          error_symbol = "[❯](bold ${palette.readRed})";
         };
       };
     };

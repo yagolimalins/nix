@@ -1,7 +1,9 @@
 # VS Code multi-profile theme (activation script).
 #
-# Close VS Code before `nixos-rebuild` — the script mutates profiles/*/settings.json
-# while HM activates.
+# Close VS Code before activation — Home Manager merges the default profile
+# settings and this script mutates profiles/*/settings.json.
+# mutableUserSettings keeps User/settings.json writable so the editor and
+# Settings Sync can persist changes; declared theme keys still win on switch.
 {
   config,
   lib,
@@ -48,6 +50,7 @@ in
     programs.vscode = {
       enable = true;
       profiles.default = {
+        mutableUserSettings = true;
         userSettings = vscodeSettings;
       };
     };

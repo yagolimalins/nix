@@ -34,20 +34,20 @@ in
     # VT palette still WhiteSur dark for TTY recovery.
     console.colors = map strip [
       palette.bg
-      palette.urgent
+      palette.readRed
       palette.ok
       palette.warning
-      palette.blue
-      palette.purple
-      palette.cyan
+      palette.readBlue
+      palette.readMagenta
+      palette.readCyan
       palette.text
       palette.muted
-      palette.urgent
-      palette.ok
-      palette.warning
-      palette.blue
-      palette.purple
-      palette.cyan
+      palette.readRedBright
+      palette.readGreenBright
+      palette.yellow
+      palette.readBlueBright
+      palette.readMagentaBright
+      palette.readCyanBright
       palette.text
     ];
 
@@ -68,12 +68,12 @@ in
           palette = {
             primary = palette.accent;
             on_primary = palette.onAccent;
-            secondary = palette.cyan;
+            secondary = palette.accent;
             on_secondary = palette.onAccent;
             tertiary = palette.purple;
-            on_tertiary = palette.onAccent;
+            on_tertiary = "#ffffff";
             error = palette.urgent;
-            on_error = palette.onAccent;
+            on_error = "#ffffff";
             surface = palette.bg;
             on_surface = palette.text;
             surface_variant = palette.surface;
