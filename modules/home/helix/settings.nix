@@ -34,34 +34,34 @@ in
         programs.helix.settings.theme = "whitesur";
         programs.helix.themes.whitesur = {
           "ui.background" = {
-            fg = p.text;
+            fg = p.readText;
             bg = p.bg;
           };
-          "ui.text" = p.text;
+          "ui.text" = p.readText;
           "ui.cursor" = {
             fg = p.bg;
             bg = p.readGrey;
           };
           "ui.selection" = {
-            fg = p.text;
+            fg = p.readText;
             bg = p.selectionSolid;
           };
-          "ui.linenr" = p.muted;
-          "ui.linenr.selected" = p.text;
+          "ui.linenr" = p.readMuted;
+          "ui.linenr.selected" = p.readText;
           "ui.statusline" = {
-            fg = p.text;
+            fg = p.readText;
             bg = p.surface;
           };
           "ui.statusline.inactive" = {
-            fg = p.muted;
+            fg = p.readMuted;
             bg = p.surface;
           };
           "ui.popup" = {
-            fg = p.text;
+            fg = p.readText;
             bg = p.surface;
           };
           "ui.menu" = {
-            fg = p.text;
+            fg = p.readText;
             bg = p.surface;
           };
           "ui.menu.selected" = {
@@ -69,31 +69,31 @@ in
             bg = p.accent;
           };
           "ui.help" = {
-            fg = p.text;
+            fg = p.readText;
             bg = p.surface;
           };
           "ui.window" = p.border;
           "ui.virtual.whitespace" = p.border;
           comment = {
-            fg = p.comment;
+            fg = p.readComment;
             modifiers = [ "italic" ];
           };
           keyword = p.readMagenta;
           "keyword.control" = p.readMagenta;
           function = p.readBlue;
           "function.macro" = p.readBlue;
-          string = p.ok;
-          constant = p.yellow;
-          "constant.numeric" = p.yellow;
-          type = p.warning;
-          variable = p.text;
+          string = p.readGreen;
+          constant = p.readYellow;
+          "constant.numeric" = p.readYellow;
+          type = p.readOrange;
+          variable = p.readText;
           "variable.builtin" = p.readBlue;
-          operator = p.text;
+          operator = p.readText;
           attribute = p.readCyan;
           namespace = p.readBlue;
           label = p.readBlue;
-          "diff.plus" = p.ok;
-          "diff.delta" = p.warning;
+          "diff.plus" = p.readGreen;
+          "diff.delta" = p.readOrange;
           "diff.minus" = p.readRed;
           "diagnostic.error" = {
             underline = {
@@ -103,14 +103,14 @@ in
           };
           "diagnostic.warning" = {
             underline = {
-              color = p.warning;
+              color = p.readOrange;
               style = "curl";
             };
           };
-          warning = p.warning;
+          warning = p.readOrange;
           error = p.readRed;
           info = p.readCyan;
-          hint = p.muted;
+          hint = p.readMuted;
         };
       })
     ]

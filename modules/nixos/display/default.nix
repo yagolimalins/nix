@@ -31,24 +31,24 @@ in
       HandlePowerKey = "suspend";
     };
 
-    # VT palette still WhiteSur dark for TTY recovery.
+    # VT palette uses the read layer so TTY recovery matches Kitty.
     console.colors = map strip [
       palette.bg
       palette.readRed
-      palette.ok
-      palette.warning
+      palette.readGreen
+      palette.readOrange
       palette.readBlue
       palette.readMagenta
       palette.readCyan
-      palette.text
-      palette.muted
+      palette.readText
+      palette.readMuted
       palette.readRedBright
       palette.readGreenBright
-      palette.yellow
+      palette.readYellow
       palette.readBlueBright
       palette.readMagentaBright
       palette.readCyanBright
-      palette.text
+      palette.readText
     ];
 
     services.displayManager.noctalia-greeter = {

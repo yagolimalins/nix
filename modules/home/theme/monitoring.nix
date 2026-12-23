@@ -29,19 +29,19 @@ in
       settings = {
         logo = {
           color = {
-            "1" = palette.accent;
-            "2" = palette.cyan;
-            "3" = palette.purple;
+            "1" = palette.readGrey;
+            "2" = palette.readCyan;
+            "3" = palette.readMagenta;
           };
           padding.right = 2;
         };
         display = {
           separator = "  ";
           color = {
-            keys = palette.accent;
-            title = palette.text;
-            output = palette.text;
-            separator = palette.muted;
+            keys = palette.readGrey;
+            title = palette.readText;
+            output = palette.readText;
+            separator = palette.readMuted;
           };
         };
         modules = lib.${namespace}.fastfetchDefaultModules;

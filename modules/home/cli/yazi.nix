@@ -11,6 +11,9 @@
 
 let
   on = lib.${namespace}.packageGroupOn config.${namespace}.packages "cli";
+  themeCfg = config.${namespace}.theme;
+  palette = lib.${namespace}.palette;
+  tmTheme = pkgs.writeText "whitesur-read.tmTheme" (lib.${namespace}.mkTmTheme palette);
   openers = lib.${namespace}.folderOpenCommands pkgs;
   # Profile hx is the extraPackages wrapper. pkgs.helix has no LSPs on PATH.
   hx = "${config.home.profileDirectory}/bin/hx";
@@ -35,7 +38,8 @@ let
   yaziOpenZed = mkYaziBgOpener "yazi-open-zed" "${lib.getExe pkgs.zed-editor} -n";
 in
 {
-  config = lib.mkIf on {
+  config = lib.mkIf on (lib.mkMerge [
+    {
     home.packages = [
       pkgs.yazi
       yaziOpenZathura
@@ -180,5 +184,14 @@ in
         ]
       '';
     };
-  };
+    }
+    (lib.mkIf themeCfg.enable {
+      xdg.configFile."yazi/whitesur-read.tmTheme".source = tmTheme;
+      xdg.configFile."yazi/theme.toml" = {
+        force = true;
+        # Store path is absolute; Yazi rejects relative syntect_theme values.
+        text = lib.${namespace}.mkYaziTheme palette "${tmTheme}";
+      };
+    })
+  ]);
 }

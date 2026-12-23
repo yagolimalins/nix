@@ -24,30 +24,30 @@ in
         size = 14;
       };
       settings = {
-        foreground = palette.text;
+        foreground = palette.readText;
         background = palette.bg;
-        selection_foreground = palette.text;
+        selection_foreground = palette.readText;
         selection_background = palette.selectionSolid;
         cursor = palette.readGrey;
         cursor_text_color = palette.bg;
         url_color = palette.readGrey;
 
         color0 = palette.bg;
-        color8 = palette.muted;
+        color8 = palette.readMuted;
         color1 = palette.readRed;
         color9 = palette.readRedBright;
-        color2 = palette.ok;
+        color2 = palette.readGreen;
         color10 = palette.readGreenBright;
-        color3 = palette.warning;
-        color11 = palette.yellow;
+        color3 = palette.readOrange;
+        color11 = palette.readYellow;
         color4 = palette.readBlue;
         color12 = palette.readBlueBright;
         color5 = palette.readMagenta;
         color13 = palette.readMagentaBright;
         color6 = palette.readCyan;
         color14 = palette.readCyanBright;
-        color7 = palette.text;
-        color15 = palette.text;
+        color7 = palette.readText;
+        color15 = palette.readText;
 
         window_padding_width = 8;
 
@@ -68,7 +68,7 @@ in
         active_tab_foreground = palette.bg;
         active_tab_background = palette.readGrey;
         active_tab_font_style = "bold";
-        inactive_tab_foreground = palette.muted;
+        inactive_tab_foreground = palette.readMuted;
         inactive_tab_background = palette.surface;
       };
     };

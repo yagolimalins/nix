@@ -47,17 +47,17 @@ in
         ${lib.optionalString themeCfg.enable ''
           themes {
               whitesur {
-                  fg "${p.text}"
+                  fg "${p.readText}"
                   bg "${p.bg}"
                   black "${p.bg}"
                   red "${p.readRed}"
-                  green "${p.ok}"
-                  yellow "${p.warning}"
+                  green "${p.readGreen}"
+                  yellow "${p.readOrange}"
                   blue "${p.readBlue}"
                   magenta "${p.readMagenta}"
                   cyan "${p.readCyan}"
-                  white "${p.text}"
-                  orange "${p.warning}"
+                  white "${p.readText}"
+                  orange "${p.readOrange}"
               }
           }
         ''}

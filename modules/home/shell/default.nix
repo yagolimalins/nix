@@ -22,20 +22,20 @@ in
 
       autosuggestion = {
         enable = true;
-        highlight = "fg=${palette.muted}";
+        highlight = "fg=${palette.readMuted}";
       };
 
       syntaxHighlighting = {
         enable = true;
         styles = {
           default = "fg=${palette.text}";
-          command = "fg=${palette.readGrey},bold";
+          command = "fg=${palette.readCyan},bold";
           alias = "fg=${palette.readCyan}";
-          builtin = "fg=${palette.readGrey}";
-          function = "fg=${palette.readGrey}";
+          builtin = "fg=${palette.readCyan},bold";
+          function = "fg=${palette.readCyan},bold";
           path = "fg=${palette.text},underline";
-          globbing = "fg=${palette.warning},bold";
-          comment = "fg=${palette.muted}";
+          globbing = "fg=${palette.readOrange},bold";
+          comment = "fg=${palette.readComment}";
           unknown-token = "fg=${palette.readRed}";
           redirection = "fg=${palette.readCyan}";
         };
@@ -77,30 +77,30 @@ in
         scan_timeout = 100;
 
         directory = {
-          style = "bold ${palette.readGrey}";
+          style = "bold ${palette.readCyan}";
         };
         git_branch = {
-          style = "bold ${palette.text}";
+          style = "bold ${palette.readMagenta}";
         };
         git_status = {
-          style = "bold ${palette.readGrey}";
+          style = "bold ${palette.readOrange}";
         };
         cmd_duration = {
-          style = palette.muted;
+          style = palette.readMuted;
         };
         username = {
-          style_user = "bold ${palette.text}";
+          style_user = "bold ${palette.readText}";
           style_root = "bold ${palette.readRed}";
         };
         hostname = {
-          style = "bold ${palette.muted}";
+          style = "bold ${palette.readMuted}";
         };
         nix_shell = {
-          style = "bold ${palette.ok}";
+          style = "bold ${palette.readGreen}";
         };
 
         character = {
-          success_symbol = "[❯](bold ${palette.readGrey})";
+          success_symbol = "[❯](bold ${palette.readGreen})";
           error_symbol = "[❯](bold ${palette.readRed})";
         };
       };

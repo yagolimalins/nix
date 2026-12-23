@@ -4,6 +4,7 @@
 {
   config,
   lib,
+  pkgs,
   namespace,
   ...
 }:
@@ -12,30 +13,34 @@ let
   on = lib.${namespace}.packageGroupOn config.${namespace}.packages "cli";
   themeCfg = config.${namespace}.theme;
   palette = lib.${namespace}.palette;
+  tmTheme = pkgs.writeText "whitesur-read.tmTheme" (lib.${namespace}.mkTmTheme palette);
+  # broot 1.63+ accepts a .tmTheme path; 1.61 only accepts bundled syntect names.
+  brootSyntaxTheme =
+    if lib.versionAtLeast pkgs.broot.version "1.63.0" then "${tmTheme}" else "OceanDark";
   # Profile hx is the extraPackages wrapper. pkgs.helix has no LSPs on PATH.
   hx = "${config.home.profileDirectory}/bin/hx";
   rgb = lib.${namespace}.hexToRgbFunc;
 
   brootSkin = {
-    default = "${rgb palette.text} ${rgb palette.bg}";
-    tree = "${rgb palette.muted} none";
-    parent = "${rgb palette.muted} none";
-    file = "${rgb palette.text} none";
+    default = "${rgb palette.readText} ${rgb palette.bg}";
+    tree = "${rgb palette.readMuted} none";
+    parent = "${rgb palette.readMuted} none";
+    file = "${rgb palette.readText} none";
     directory = "${rgb palette.readGrey} none bold";
-    exe = "${rgb palette.ok} none";
+    exe = "${rgb palette.readGreen} none";
     link = "${rgb palette.readMagenta} none";
     selected_line = "none ${rgb palette.border}";
-    char_match = "${rgb palette.ok} none bold";
+    char_match = "${rgb palette.readGreen} none bold";
     file_error = "${rgb palette.readRed} none";
-    input = "${rgb palette.text} ${rgb palette.surface}";
-    flag_label = "${rgb palette.muted} ${rgb palette.surface}";
+    input = "${rgb palette.readText} ${rgb palette.surface}";
+    flag_label = "${rgb palette.readMuted} ${rgb palette.surface}";
     flag_value = "${rgb palette.readCyan} ${rgb palette.surface}";
-    status_normal = "${rgb palette.muted} ${rgb palette.surface}";
-    status_error = "${rgb palette.text} ${rgb palette.readRed}";
+    status_normal = "${rgb palette.readMuted} ${rgb palette.surface}";
+    status_error = "${rgb palette.readText} ${rgb palette.readRed}";
     status_italic = "${rgb palette.readCyan} ${rgb palette.surface}";
     status_bold = "${rgb palette.readGrey} ${rgb palette.surface} bold";
-    git_status_modified = "${rgb palette.warning} none";
-    git_status_new = "${rgb palette.ok} none bold";
+    git_status_modified = "${rgb palette.readOrange} none";
+    git_status_new = "${rgb palette.readGreen} none bold";
     git_status_conflicted = "${rgb palette.readRed} none";
     mode_command_mark = "${rgb palette.bg} ${rgb palette.readGrey} bold";
     scrollbar_thumb = "${rgb palette.readGrey} none";
@@ -101,7 +106,7 @@ in
       }
       // lib.optionalAttrs themeCfg.enable {
         skin = brootSkin;
-        syntax_theme = "OceanDark";
+        syntax_theme = brootSyntaxTheme;
       };
     };
   };
