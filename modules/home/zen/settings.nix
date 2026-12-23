@@ -12,9 +12,14 @@ in
 {
   config = lib.mkIf cfg.enable {
     programs.zen-browser.profiles.default.settings = {
-      # Collapsed Toolbar: icon sidebar (not Single Toolbar / expanded).
-      "zen.view.sidebar-expanded" = false;
+      # Multiple toolbars: expanded sidebar + top bar (not Single Toolbar).
+      "zen.view.sidebar-expanded" = true;
       "zen.view.use-single-toolbar" = false;
+
+      # Compact mode at startup; hide sidebar and top toolbar ("Hide both").
+      "zen.view.compact.enable-at-startup" = true;
+      "zen.view.compact.hide-tabbar" = true;
+      "zen.view.compact.hide-toolbar" = true;
 
       # Keep Google/etc. logins across restarts (same fix as LibreWolf).
       "privacy.sanitize.sanitizeOnShutdown" = false;

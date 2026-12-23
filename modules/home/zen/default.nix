@@ -12,5 +12,5 @@
     ./desktop-entry.nix
   ];
 
-  options.${namespace}.zen.enable = lib.mkEnableOption "Zen Browser with collapsed sidebar by default";
+  options.${namespace}.zen.enable = lib.mkEnableOption "Zen Browser with compact mode and multiple toolbars";
 }
