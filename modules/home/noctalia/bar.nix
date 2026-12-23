@@ -46,11 +46,11 @@ in
       };
 
       widget = {
-        # Unlabeled pills: occupancy and focus are color only.
+        # Hex fills so label ink is chosen from contrast, not the on_* role map.
         workspaces = {
           capsule = false;
           style = "regular";
-          show_labels = false;
+          show_labels = true;
           label_source = "id";
           labels_only_when_occupied = true;
           hide_when_empty = false;
@@ -59,10 +59,10 @@ in
           # Focused is the brightest pill so occupancy never outranks focus.
           active_pill_size = 1.0;
           inactive_pill_size = 1.0;
-          focused_color = "on_surface";
-          occupied_color = "on_surface_variant";
-          empty_color = "outline_variant";
-          change_color_on_hover = true;
+          focused_color = "#dadada";
+          occupied_color = "#999999";
+          empty_color = "#3e3e3e";
+          change_color_on_hover = false;
         };
 
         clock = {

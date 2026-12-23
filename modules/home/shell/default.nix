@@ -28,12 +28,12 @@ in
       syntaxHighlighting = {
         enable = true;
         styles = {
-          default = "fg=${palette.text}";
+          default = "fg=${palette.readText}";
           command = "fg=${palette.readCyan},bold";
           alias = "fg=${palette.readCyan}";
           builtin = "fg=${palette.readCyan},bold";
           function = "fg=${palette.readCyan},bold";
-          path = "fg=${palette.text},underline";
+          path = "fg=${palette.readText},underline";
           globbing = "fg=${palette.readOrange},bold";
           comment = "fg=${palette.readComment}";
           unknown-token = "fg=${palette.readRed}";
