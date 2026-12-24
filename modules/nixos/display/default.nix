@@ -16,6 +16,7 @@ let
   palette = lib.${namespace}.palette;
   cursor = lib.${namespace}.cursorTheme;
   strip = lib.removePrefix "#";
+  greeterWallpaper = "${pkgs.nixos-artwork.wallpapers.nineish-dark-gray}/share/backgrounds/nixos/nix-wallpaper-nineish-dark-gray.png";
 in
 {
   options.${namespace}.display.enable =
@@ -84,7 +85,12 @@ in
             on_hover = palette.onAccent;
           };
           wallpaper = {
+            path = greeterWallpaper;
             fill_color = palette.bg;
+            fill_mode = "crop";
+          };
+          wallpapers."eDP-1" = {
+            path = greeterWallpaper;
             fill_mode = "crop";
           };
         };
