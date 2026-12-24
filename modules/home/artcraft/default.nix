@@ -1,8 +1,9 @@
-# ArtCraft suite (17 Crafting Apps + launcher) from the upstream OCI remote.
+# ArtCraft suite (18 Crafting Apps) from the upstream OCI remote.
 # nix-flatpak installs these at Home Manager activation, which `nh os switch`
-# runs. The launcher does not install the other apps during that activation,
-# so each app id is listed here. ArtCraft Studio (ai.artcraft.app) is a
-# separate program and is not part of this suite.
+# runs. Updates run on a daily timer. Each app id is listed here so a switch
+# installs the suite without the ArtCraft Launcher.
+# ArtCraft Studio (ai.artcraft.app) is a separate program and is not part
+# of this suite.
 #
 # Declaring remotes replaces nix-flatpak's default Flathub remote, so Flathub
 # is listed again: the apps need org.freedesktop.Platform//26.08 from there.
@@ -18,7 +19,6 @@ let
 
   # Stable x86_64 names from https://getartcraft.com/index/static.
   appIds = [
-    "ai.storyteller.artcraft-launcher"
     "ai.storyteller.photocraft"
     "ai.storyteller.vectorcraft"
     "ai.storyteller.filmcraft"
@@ -34,6 +34,7 @@ let
     "ai.storyteller.wordcraft"
     "ai.storyteller.deckcraft"
     "ai.storyteller.cadcraft"
+    "ai.storyteller.stencilcraft"
     "ai.storyteller.gridcraft"
     "ai.storyteller.craft-anything"
   ];
@@ -49,6 +50,13 @@ in
     }
     (lib.mkIf cfg.enable {
       services.flatpak = {
+        update = {
+          onActivation = false;
+          auto = {
+            enable = true;
+            onCalendar = "daily";
+          };
+        };
         remotes = [
           {
             name = "flathub";
