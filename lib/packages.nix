@@ -44,7 +44,7 @@ let
 
     media = "media playback (VLC, Spotify with pinyin lyrics)";
     creator = "recording / editing";
-    audio = "audio production (REAPER, Carla, LSP, TONE3000/NAM)";
+    audio = "audio production (REAPER, Carla, LSP, TONE3000/NAM, MuseScore)";
   };
 
   packageGroups =

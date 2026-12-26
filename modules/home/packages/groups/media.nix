@@ -77,6 +77,7 @@ in
         lsp-plugins
         tone3000
         alsa-utils
+        musescore
       ];
 
       home.sessionVariables = pluginPathVars;
